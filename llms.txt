@@ -1,26 +1,26 @@
 # Ready CV by Digital Avenue
 
-> Ready CV is an online resume maker for job seekers in the Philippines. Choose from 160 resume templates (ATS-friendly, Traditional, Contemporary and Creative, with or without a photo), type your details, pay once by QR and receive a clean A4 PDF by email. No account and no subscription. Templates cost PHP 49 to PHP 89.
+> Ready CV is an online resume maker for job seekers in the Philippines. Choose from 160 resume templates (ATS-friendly, Traditional, Contemporary and Creative, with or without a photo), type your details, pay once by QR and download a clean A4 PDF from your order page. No account and no subscription. Templates cost PHP 49 to PHP 89.
 
 ## Key facts
 - Price: PHP 49 (ATS-friendly and Traditional), PHP 69 (Contemporary), PHP 89 (Creative). One payment per resume.
-- Payment: InstaPay QR. Payments are checked by hand, then the PDF is emailed.
-- Output: A4 PDF with real, selectable text and no watermark.
+- Payment: InstaPay QR. Payments are checked by hand, then the PDF is released on your order page.
+- Output: A4 PDF with real, selectable text and no watermark, downloaded from your order page.
 - No login, account or subscription.
 - Contact: digitalavenueofficialph@gmail.com, https://www.facebook.com/digitalavenuephp, https://www.tiktok.com/@digitalavenueph
 
 ## Main pages
-- [Home](https://YOUR-DOMAIN.com/): what Ready CV is, pricing, FAQ and templates by job
-- [Resume maker](https://YOUR-DOMAIN.com/app): pick a template and build a resume
+- [Home](https://readycv-bydigitalavenue.vercel.app/): what Ready CV is, pricing, FAQ and templates by job
+- [Resume maker](https://readycv-bydigitalavenue.vercel.app/app): pick a template and build a resume
 
 ## Resume advice by job field
-- [Administrative & Office](https://YOUR-DOMAIN.com/resume-templates/administrative-office-resume)
-- [Customer Service & BPO](https://YOUR-DOMAIN.com/resume-templates/customer-service-bpo-resume)
-- [Information Technology](https://YOUR-DOMAIN.com/resume-templates/it-resume-templates)
-- [Sales & Marketing](https://YOUR-DOMAIN.com/resume-templates/sales-marketing-resume)
-- [Accounting & Finance](https://YOUR-DOMAIN.com/resume-templates/accounting-finance-resume)
-- [Healthcare & Medical](https://YOUR-DOMAIN.com/resume-templates/healthcare-medical-resume)
-- [Engineering & Technical](https://YOUR-DOMAIN.com/resume-templates/engineering-technical-resume)
-- [Hospitality, Food & Tourism](https://YOUR-DOMAIN.com/resume-templates/hospitality-tourism-resume)
-- [Education & Training](https://YOUR-DOMAIN.com/resume-templates/teacher-education-resume)
-- [Logistics, Skilled Labor & Others](https://YOUR-DOMAIN.com/resume-templates/logistics-skilled-labor-resume)
+- [Administrative & Office](https://readycv-bydigitalavenue.vercel.app/resume-templates/administrative-office-resume)
+- [Customer Service & BPO](https://readycv-bydigitalavenue.vercel.app/resume-templates/customer-service-bpo-resume)
+- [Information Technology](https://readycv-bydigitalavenue.vercel.app/resume-templates/it-resume-templates)
+- [Sales & Marketing](https://readycv-bydigitalavenue.vercel.app/resume-templates/sales-marketing-resume)
+- [Accounting & Finance](https://readycv-bydigitalavenue.vercel.app/resume-templates/accounting-finance-resume)
+- [Healthcare & Medical](https://readycv-bydigitalavenue.vercel.app/resume-templates/healthcare-medical-resume)
+- [Engineering & Technical](https://readycv-bydigitalavenue.vercel.app/resume-templates/engineering-technical-resume)
+- [Hospitality, Food & Tourism](https://readycv-bydigitalavenue.vercel.app/resume-templates/hospitality-tourism-resume)
+- [Education & Training](https://readycv-bydigitalavenue.vercel.app/resume-templates/teacher-education-resume)
+- [Logistics, Skilled Labor & Others](https://readycv-bydigitalavenue.vercel.app/resume-templates/logistics-skilled-labor-resume)

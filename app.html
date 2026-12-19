@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Choose a Resume Template: 160 Designs from ₱49 | Ready CV</title>
 <meta name="description" content="Pick a resume template, type your details and see it update live. Filter 160 designs by photo, columns and style. Pay once by QR and get a clean PDF.">
-<link rel="canonical" href="https://YOUR-DOMAIN.com/app">
+<link rel="canonical" href="https://readycv-bydigitalavenue.vercel.app/app">
 <meta name="theme-color" content="#2446e8">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ready CV by Digital Avenue">
 <meta property="og:locale" content="en_PH">
 <meta property="og:title" content="Choose a Resume Template: 160 Designs from ₱49 | Ready CV">
 <meta property="og:description" content="Pick a resume template, type your details and see it update live. Filter 160 designs by photo, columns and style. Pay once by QR and get a clean PDF.">
-<meta property="og:url" content="https://YOUR-DOMAIN.com/app">
-<meta property="og:image" content="https://YOUR-DOMAIN.com/og-image.png">
+<meta property="og:url" content="https://readycv-bydigitalavenue.vercel.app/app">
+<meta property="og:image" content="https://readycv-bydigitalavenue.vercel.app/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <script>if (location.search) document.write('<meta name="robots" content="noindex, nofollow">');</script>
 <link rel="apple-touch-icon" href="logo.png">
@@ -77,6 +77,9 @@ h1.h{font-family:var(--display);font-size:clamp(28px,4.4vw,42px);line-height:1.0
 .tabs button{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:7px 16px;font-weight:500}
 .tabs button[aria-selected="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .tabs .c,.fchip .c{opacity:.6;margin-left:6px;font-variant-numeric:tabular-nums}
+.linkbox{margin:12px 0}.linkbox label{font-weight:700;font-size:14px;display:block;margin-bottom:6px}.lrow{display:flex;gap:8px}.lrow input{flex:1;min-width:0;font-size:13px}.lrow .btn{white-space:nowrap}
+.waitbox{background:#fff8e6;border:1px solid #f2d38a;border-radius:12px;padding:14px 16px;margin:12px 0;font-size:14.5px;line-height:1.55}.waitbox p{margin:8px 0 0}.wtitle{font-weight:800;font-size:17px;margin-bottom:8px}
+.steps3{list-style:none;margin:0;padding:0;display:grid;gap:6px}.steps3 li{display:flex;align-items:center;gap:10px;opacity:.55}.steps3 li span{width:24px;height:24px;border-radius:50%;background:#d9dcea;display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}.steps3 li.done,.steps3 li.now{opacity:1}.steps3 li.done span{background:#1f9d55;color:#fff}.steps3 li.now span{background:#e8a200;color:#fff}.steps3 li.now{font-weight:700}
 .backhome{margin:0 0 10px;font-size:14px}.backhome a{color:inherit;font-weight:600;text-decoration:none}.backhome a:hover{text-decoration:underline}
 .jobbox{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:16px;margin:0 0 16px}
 .jh{margin:0 0 2px;font-size:18px}.jsub{margin:0 0 12px;color:var(--muted);font-size:14px}
@@ -246,6 +249,10 @@ import { TEMPLATES, STYLES, SAMPLE, PAPER_CSS, SHOP, LIST_SECTIONS, TEXT_FIELDS,
 import { JOB_CATEGORIES, findJob, recommend, photoAdvice, pickFor } from './jobs.js';
 
 /* Put your Supabase project address here, for example https://abcdxyz.supabase.co/functions/v1 */
+const FB = 'https://www.facebook.com/digitalavenuephp';
+function fbLink(txt){ return '<a href="'+FB+'" target="_blank" rel="noopener">'+(txt||'message us on our Facebook page')+'</a>'; }
+function remember(tok){ try { if (tok) localStorage.setItem('readycv_order', tok); else localStorage.removeItem('readycv_order'); } catch(e){} }
+function remembered(){ try { return localStorage.getItem('readycv_order') || ''; } catch(e){ return ''; } }
 const API = 'https://wiunirobnpxirakqflro.supabase.co/functions/v1';
 
 document.getElementById('paper-css').textContent = PAPER_CSS;
@@ -366,7 +373,7 @@ function viewPick(){
     }).join('')+'</div>';
   }).join('');
   $('#app').innerHTML =
-    '<p class="backhome"><a href="./">← Back to home</a></p>'+
+    '<p class="backhome"><a href="./">← Back to home</a> · <a href="#" data-find="1">Already paid? Find my resume</a></p>'+
     '<h1 class="h">Pick a resume style</h1>'+
     '<p class="sub">Filter by photo, columns and style, choose the one you like, then type your details and watch the page update as you go.</p>'+
     jobBox(rec)+'<div class="filters">'+groups+'</div>'+
@@ -656,7 +663,7 @@ async function saveClick(){
   btns.forEach(function(b){ b.disabled = true; b.textContent = 'Saving…'; });
   try {
     var r = await api('save-resume', {body:{templateId:S.tid, data:S.data, token:S.token}});
-    S.token = r.token; S.status = 'draft';
+    S.token = r.token; S.status = 'draft'; remember(S.token);
     go(3);
   } catch (e) {
     btns.forEach(function(b){ b.disabled = false; b.textContent = 'Save and preview'; });
@@ -665,6 +672,46 @@ async function saveClick(){
 }
 
 /* ---------- step 3 ---------- */
+function waitBox(){
+  return '<div class="waitbox" role="status"><div class="wtitle">Please wait for our approval</div>'+
+    '<ol class="steps3"><li class="done"><span>1</span>Receipt sent</li><li class="now"><span>2</span>We are checking your payment</li><li><span>3</span>Your resume is ready to download</li></ol>'+
+    '<p>We check every payment by hand. Your resume is released '+esc(SHOP.turnaround)+'. '+esc(SHOP.outsideHours)+'</p>'+
+    '<p><b>You can leave this page.</b> To come back, copy the link below, or use <b>Find my resume</b> on the home page with your email and payment reference number.</p>'+
+    '<p>Waiting too long? '+fbLink('Message us on our Facebook page')+' and we will follow up.</p></div>'+linkBox();
+}
+function orderUrl(){ return location.origin + '/?order=' + S.token; }
+function linkBox(){
+  if (!S.token) return '';
+  return '<div class="linkbox"><label for="olink">Your private order link</label><div class="lrow"><input id="olink" type="text" readonly value="'+esc(orderUrl())+'"><button class="btn" id="copylink" type="button">Copy link</button></div><p class="hint" style="margin:6px 0 0">Anyone with this link can open your resume, so keep it to yourself. Open it later to download your PDF.</p></div>';
+}
+function openFind(){
+  var o = $('#overlay'); o.hidden = false;
+  o.innerHTML = '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="fd-h"><h2 id="fd-h">Find my resume</h2>'+
+    '<p class="hint">Already sent your receipt? Enter the same email and payment reference number you used, and we will open your order.</p>'+
+    '<div class="f"><label for="fd-email">Your email</label><input type="email" id="fd-email" placeholder="you@email.com" autocomplete="email"></div>'+
+    '<div class="f"><label for="fd-ref">Payment reference number</label><input type="text" id="fd-ref" placeholder="From your payment receipt" autocomplete="off" autocapitalize="characters"></div>'+
+    '<p class="err" id="fd-err" hidden></p>'+
+    '<button class="btn primary block" id="fd-go">Find my resume</button>'+
+    '<p class="hint" style="margin-top:10px">Cannot find it? '+fbLink('Message us on our Facebook page')+' and we will help.</p>'+
+    '<div class="actions" style="justify-content:center"><button class="btn link" id="fd-x">Cancel</button></div></div>';
+  var f = $('#fd-email'); if (f) f.focus();
+}
+document.addEventListener('click', async function(e){
+  var t = e.target.closest && e.target.closest('#fd-go,#fd-x,[data-find]'); if (!t) return;
+  if (t.hasAttribute('data-find')){ e.preventDefault(); openFind(); return; }
+  if (t.id==='fd-x'){ closeOverlay(); return; }
+  var em = $('#fd-email').value.trim(), ref = $('#fd-ref').value.trim(), err = $('#fd-err');
+  err.hidden = true;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em) || !/^[A-Za-z0-9 -]{6,40}$/.test(ref)){ err.textContent = 'Enter the email and the payment reference number you used.'; err.hidden = false; return; }
+  t.disabled = true; t.textContent = 'Searching…';
+  try {
+    var r = await api('order-status', {body:{email:em, reference:ref}});
+    remember(r.token); closeOverlay(); await openOrder(r.token);
+  } catch (ex) {
+    err.innerHTML = esc(ex.message || 'We could not find your order.')+' Check your email and reference number, or '+fbLink('message us on our Facebook page')+'.'; err.hidden = false;
+    t.disabled = false; t.textContent = 'Find my resume';
+  }
+});
 function supportLine(){ return ' Need help? Contact us: ' + esc(SHOP.contact) + '.'; }
 function viewFinal(){
   var t = tpl(), st = S.status, isPaid = st==='paid', waiting = st==='submitted';
@@ -673,8 +720,9 @@ function viewFinal(){
     : (waiting ? 'Your resume is saved. The watermark comes off once we confirm your payment.'
     : 'Check every detail. The watermark is not on the downloaded file after payment.');
   var note = '';
-  if (waiting) note = '<div class="note warn">Receipt received. We will email <b>'+esc(S.email)+'</b> '+esc(SHOP.turnaround)+'. '+esc(SHOP.outsideHours)+' You can close this page. It also updates by itself while it is open.</div>';
-  else if (st==='rejected') note = '<div class="note bad">We could not confirm your payment. Check that the reference number and amount match your payment receipt, then send it again.'+supportLine()+'</div>';
+  if (waiting) note = waitBox();
+  else if (isPaid) note = linkBox();
+  else if (st==='rejected') note = '<div class="note bad">We could not confirm your payment. Check that the reference number and amount match your payment receipt, then send it again. Need help? '+fbLink('Message us on our Facebook page')+' or contact '+esc(SHOP.contact)+'.</div>';
   var action;
   if (isPaid) action = '<button class="btn primary block" id="dl">Download PDF</button><div class="actions"><button class="btn link" id="again">Make another resume</button></div>';
   else if (waiting) action = '<button class="btn block" disabled>Waiting for confirmation</button>';
@@ -689,7 +737,7 @@ function viewFinal(){
       '<dl class="kv"><dt>File</dt><dd>PDF, A4</dd><dt>Template</dt><dd>'+t.name+'</dd><dt>Price</dt><dd>'+peso(t.price)+'</dd></dl>'+
       note+
       '<ul class="ticks"><li>Real A4 PDF with selectable text</li><li>No account or sign-in</li><li>One payment, no subscription</li></ul>'+
-      (isPaid || waiting ? '' : '<p class="hint" style="margin:0 0 14px">Pay by QR. Your PDF is emailed '+esc(SHOP.turnaround)+' after we confirm your payment.</p>')+
+      (isPaid || waiting ? '' : '<p class="hint" style="margin:0 0 14px">Pay by QR. After we confirm your payment, your PDF is ready to download on this page '+esc(SHOP.turnaround)+'.</p>')+
       action+
     '</aside></div>';
   watch($('#app'));
@@ -739,7 +787,7 @@ $('#app').addEventListener('click', function(e){
   } else if (S.step===3){
     if (id==='buy') openPay();
     else if (id==='dl') downloadPdf();
-    else if (id==='again'){ clearInterval(poll); S.status='draft'; S.tid=null; S.token=''; S.data=cloneSample(); S.photoSrc=''; S.photoView=null; history.replaceState(null,'',location.pathname); go(1); }
+    else if (id==='again'){ remember(''); clearInterval(poll); S.status='draft'; S.tid=null; S.token=''; S.data=cloneSample(); S.photoSrc=''; S.photoView=null; history.replaceState(null,'',location.pathname); go(1); }
     else if (ds.step) go(+ds.step);
   }
 });
@@ -838,7 +886,7 @@ function openPay(){
         '<div class="qr"><img id="qrimg" src="pay-qr.png" alt="QR code for payment"></div>'+
         '<p class="hint">Paying from this phone? Save the QR image (press and hold it) and look for an option to scan from your photos in your payment app, or scan from another screen.</p></li>'+
       '<li><h3><span class="n">2</span>Send your receipt</h3>'+
-        '<div class="f"><label for="ck-email">Email for your resume</label><input type="email" id="ck-email" value="'+esc(S.email||S.data.email||'')+'" placeholder="you@email.com" autocomplete="email"></div>'+
+        '<div class="f"><label for="ck-email">Your email (so we can contact you)</label><input type="email" id="ck-email" value="'+esc(S.email||S.data.email||'')+'" placeholder="you@email.com" autocomplete="email"></div>'+
         '<div class="f"><label for="ck-ref">Payment reference number</label><input type="text" id="ck-ref" placeholder="Copy it from your payment receipt" autocomplete="off" autocapitalize="characters"><p class="hint">Type it exactly as shown. Each number can be used once.</p></div>'+
         '<div class="f"><label for="ck-file">Screenshot or photo of the receipt</label><input type="file" id="ck-file" accept="image/*"></div></li>'+
     '</ol>'+
@@ -905,6 +953,13 @@ function watchStatus(){
 }
 
 /* ---------- opening the page from the emailed link, or after a refresh ---------- */
+document.addEventListener('click', function(e){
+  var b = e.target.closest && e.target.closest('#copylink'); if (!b) return;
+  var inp = document.getElementById('olink'); inp.select();
+  var done = function(){ b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Copy link'; }, 2000); };
+  if (navigator.clipboard) navigator.clipboard.writeText(inp.value).then(done, function(){ document.execCommand('copy'); done(); });
+  else { document.execCommand('copy'); done(); }
+});
 document.addEventListener('change', function(e){
   if (e.target.id === 'jobCat'){ S.jobCat = e.target.value; S.job = ''; viewPick(); var j = $('#jobSel'); if (j && S.jobCat) j.focus(); }
   else if (e.target.id === 'jobSel'){ S.job = e.target.value; viewPick(); }
@@ -913,15 +968,27 @@ async function boot(){
   var qj = findJob(new URLSearchParams(location.search).get('job'));
   if (qj){ S.job = qj.job; S.jobCat = qj.cat; }
   var tok = new URLSearchParams(location.search).get('order');
-  if (!tok){ render(); return; }
+  var back = false;
+  if (!tok){ tok = remembered(); back = !!tok; }
+  if (!tok){ render(); if (/[?&]find=1/.test(location.search)) openFind(); return; }
+  var ok = await openOrder(tok, back);
+  if (!ok && /[?&]find=1/.test(location.search)) openFind();
+}
+async function openOrder(tok, quiet){
   try {
     var r = await api('order-status', {query:{token:tok}});
+    if (quiet && r.status !== 'submitted' && r.status !== 'paid'){ render(); return false; }
     S.token = tok; S.tid = r.templateId; S.data = Object.assign(blankResume(), r.resume);
-    S.status = r.status; S.email = r.email || ''; S.step = 3;
+    S.status = r.status; S.email = r.email || ''; S.step = 3; remember(tok);
+    history.replaceState(null, '', '?order=' + tok);
     render();
+    if (quiet) toast('Welcome back. We opened your order.');
     if (S.status==='submitted') watchStatus();
+    return true;
   } catch (e) {
-    render(); toast('We could not find that order. Start a new resume below.');
+    if (quiet) remember('');
+    render(); if (!quiet) toast('We could not find that order. Use Find my resume below, or start a new resume.');
+    return false;
   }
 }
 boot();
