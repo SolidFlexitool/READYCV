@@ -1,0 +1,930 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Choose a Resume Template: 160 Designs from ₱49 | Ready CV</title>
+<meta name="description" content="Pick a resume template, type your details and see it update live. Filter 160 designs by photo, columns and style. Pay once by QR and get a clean PDF.">
+<link rel="canonical" href="https://YOUR-DOMAIN.com/app">
+<meta name="theme-color" content="#2446e8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ready CV by Digital Avenue">
+<meta property="og:locale" content="en_PH">
+<meta property="og:title" content="Choose a Resume Template: 160 Designs from ₱49 | Ready CV">
+<meta property="og:description" content="Pick a resume template, type your details and see it update live. Filter 160 designs by photo, columns and style. Pay once by QR and get a clean PDF.">
+<meta property="og:url" content="https://YOUR-DOMAIN.com/app">
+<meta property="og:image" content="https://YOUR-DOMAIN.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>if (location.search) document.write('<meta name="robots" content="noindex, nofollow">');</script>
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:wght@400;500;700&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout concept: a small print shop counter. Three stages: pick, fill in, pay at the counter. */
+:root{
+  color-scheme:light;
+  --bg:#f1f3f9; --surface:#ffffff; --fg:#10162a; --muted:#586179; --line:#d9deec;
+  --accent:#2446e8; --accent-fg:#ffffff; --accent-soft:#e4e9ff;
+  --ok:#12805c; --ok-soft:#dcf5ea; --warn:#8f5200; --warn-soft:#fdefd3; --bad:#b42318;
+  --shadow:0 1px 2px rgba(16,22,42,.08),0 8px 24px rgba(16,22,42,.08);
+  --display:'Bricolage Grotesque','DM Sans',system-ui,sans-serif;
+  --body:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --wm:none;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;
+  padding-block:20px 64px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.wrap{max-width:1160px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.desc{margin:0;font-size:13px;line-height:1.45;color:var(--muted)}
+.logo{display:block;height:58px;width:auto;border-radius:10px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.01em}
+.mark{width:26px;height:32px;background:var(--accent);border-radius:3px;position:relative}
+.mark::after{content:"";position:absolute;left:5px;right:5px;top:7px;height:3px;background:var(--accent-fg);box-shadow:0 6px 0 var(--accent-fg),0 12px 0 var(--accent-fg)}
+.tag{color:var(--muted);font-size:14px}
+.toplinks{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.steps{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 26px;padding:0}
+.steps button{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 14px 6px 8px;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.steps button[disabled]{cursor:default}
+.steps .n{width:22px;height:22px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.steps .cur{border-color:var(--accent);color:var(--fg)}
+.steps .cur .n{background:var(--accent);color:var(--accent-fg)}
+.steps .done .n{background:var(--ok-soft);color:var(--ok)}
+
+h1.h{font-family:var(--display);font-size:clamp(28px,4.4vw,42px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 22px;max-width:60ch}
+
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:10px 16px;font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.link{border-color:transparent;background:transparent;color:var(--muted);font-weight:500}
+.btn.link:hover{color:var(--fg)}
+.btn.block{width:100%;padding:13px 16px;font-size:16px}
+.btn[disabled]{opacity:.6;cursor:default}
+
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tabs button{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:7px 16px;font-weight:500}
+.tabs button[aria-selected="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.tabs .c,.fchip .c{opacity:.6;margin-left:6px;font-variant-numeric:tabular-nums}
+.backhome{margin:0 0 10px;font-size:14px}.backhome a{color:inherit;font-weight:600;text-decoration:none}.backhome a:hover{text-decoration:underline}
+.jobbox{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:16px;margin:0 0 16px}
+.jh{margin:0 0 2px;font-size:18px}.jsub{margin:0 0 12px;color:var(--muted);font-size:14px}
+.jsel{display:grid;grid-template-columns:1fr 1fr;gap:10px}.jsel label{display:grid;gap:4px;font-size:13px;font-weight:600}
+.jsel select{padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;font-weight:400;background:#fff;min-width:0}
+.jrec{margin-top:12px;padding:10px 12px;border-radius:10px;background:#eef6ff;font-size:14px;line-height:1.5}
+@media(max-width:560px){.jsel{grid-template-columns:1fr}}
+.filters{display:grid;gap:10px;margin-bottom:12px}
+.fgroup{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flabel{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);min-width:68px}
+.fchip{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 14px;font-weight:500}
+.fchip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.fchip:disabled{opacity:.4;cursor:not-allowed}
+.fbar{display:flex;align-items:center;gap:14px;margin:0 0 16px;font-size:14px}
+.linkbtn{background:none;border:0;padding:0;text-decoration:underline;font:inherit;cursor:pointer;color:inherit}
+.note{margin:0 0 16px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:14px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.card .thumb{padding:16px 16px 12px;background:var(--bg);cursor:pointer;border:0;width:100%;display:block}
+.card .thumb{text-align:left;font:inherit}
+.card .meta{padding:12px 16px 16px;display:flex;flex-direction:column;gap:10px}
+.card .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card h3{margin:0;font-family:var(--display);font-size:19px;letter-spacing:-.01em}
+.price{font-weight:700;font-variant-numeric:tabular-nums}
+.chip{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+.fit{position:relative;width:100%;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+.sheet{position:absolute;top:0;left:0;width:794px;transform-origin:0 0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.sheet img{-webkit-user-drag:none;pointer-events:none}
+.fit .paper{--pm:53px;min-height:1123px}
+.wm{position:absolute;inset:0;pointer-events:none;background-image:var(--wm);background-size:320px 220px}
+.wm.edit{opacity:.55}
+
+.seg{display:none;gap:0;margin-bottom:14px}
+.seg button{flex:1;padding:9px;border:1px solid var(--line);background:var(--surface);font-weight:700}
+.seg button:first-child{border-radius:9px 0 0 9px}
+.seg button:last-child{border-radius:0 9px 9px 0;border-left:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:28px;align-items:start}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
+fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
+legend{font-family:var(--display);font-weight:700;font-size:17px;margin-bottom:10px;padding:0}
+.f{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.f label{font-weight:700;font-size:13.5px}
+.hint{color:var(--muted);font-size:12.5px;margin:0}
+.swatches{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.sw{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);padding:0;cursor:pointer;background:var(--surface)}
+.sw[aria-pressed="true"]{outline:3px solid var(--fg);outline-offset:2px}
+.sw.own,.sw.pick{width:auto;border-radius:99px;padding:0 12px;font-size:13px;display:inline-flex;align-items:center;gap:6px;height:32px;color:var(--fg)}
+.sw.pick input{width:22px;height:22px;border:0;padding:0;background:none;cursor:pointer}
+input[type=text],input[type=email],textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;font-size:14.5px}
+textarea{min-height:112px;resize:vertical;line-height:1.5}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.photo{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.pthumb.sq{border-radius:12%}
+.pthumb{width:64px;height:64px;border-radius:50%;background:var(--bg);border:1px solid var(--line);overflow:hidden;display:grid;place-items:center;color:var(--muted);font-weight:700}
+.pthumb img{width:100%;height:100%;object-fit:cover}
+.prev{position:sticky;top:calc(16px + env(safe-area-inset-top,0px));min-width:0}
+.prevhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.prevhead span{color:var(--muted);font-size:13.5px}
+.note{border-radius:8px;padding:9px 12px;font-size:13.5px;margin:10px 0}
+.note.warn{background:var(--warn-soft);color:var(--warn)}
+.note.bad{background:var(--warn-soft);color:var(--bad)}
+.note.ok{background:var(--ok-soft);color:var(--ok)}
+.note.info{background:var(--accent-soft);color:var(--fg)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:8px}
+
+.final{display:grid;grid-template-columns:minmax(0,640px) minmax(0,1fr);gap:32px;align-items:start}
+.buy{position:sticky;top:calc(16px + env(safe-area-inset-top,0px))}
+.buy h2{font-family:var(--display);font-size:25px;line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
+dl.kv{margin:16px 0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14.5px}
+dl.kv dt{color:var(--muted)}
+dl.kv dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+ul.ticks{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:6px;font-size:14.5px}
+ul.ticks li{padding-left:24px;position:relative}
+ul.ticks li::before{content:"";position:absolute;left:3px;top:5px;width:6px;height:11px;border:solid var(--ok);border-width:0 2.5px 2.5px 0;transform:rotate(40deg)}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;background:var(--ok-soft);color:var(--ok);font-weight:700;font-size:12.5px;margin-bottom:10px}
+
+.overlay{position:fixed;inset:0;background:rgba(8,11,25,.6);z-index:20;display:flex;align-items:center;justify-content:center;
+  padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.modal{background:var(--surface);border-radius:14px;width:min(440px,100%);max-height:100%;overflow:auto;padding:22px;box-shadow:var(--shadow)}
+.modal h2{font-family:var(--display);margin:0 0 4px;font-size:23px}
+.sum{display:flex;justify-content:space-between;font-weight:700;border-top:1px solid var(--line);padding-top:12px;margin:14px 0;font-variant-numeric:tabular-nums}
+.err{color:var(--bad);font-size:13px;margin:4px 0 8px}
+.modal.wide{width:min(560px,100%)}
+.formtop{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.entry{border:1px solid var(--line);border-radius:10px;padding:12px 12px 2px;margin-bottom:12px;background:var(--bg)}
+.entry-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.entry-head b{font-size:13.5px}
+.tools{display:flex;gap:6px}
+.ib{border:1px solid var(--line);background:var(--surface);border-radius:7px;padding:3px 9px;min-width:30px;font-size:12.5px;font-weight:700}
+.ib:hover:not([disabled]){border-color:var(--accent)}
+.ib[disabled]{opacity:.4;cursor:default}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.grid2 .full{grid-column:1/-1}
+.addrow{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.emptyhint{color:var(--muted);font-size:13px;margin:0 0 10px}
+.optlead{font-family:var(--display);font-weight:700;font-size:15px;margin:6px 0 10px}
+details.opt{border:1px solid var(--line);border-radius:10px;margin-bottom:12px;background:var(--surface)}
+details.opt summary{cursor:pointer;padding:12px 14px;font-family:var(--display);font-weight:700;font-size:17px;display:flex;align-items:center;gap:10px;list-style:none}
+details.opt summary::-webkit-details-marker{display:none}
+details.opt summary::before{content:"+";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--accent-soft);color:var(--fg);font-size:16px;line-height:1}
+details.opt[open] summary::before{content:"−"}
+.optpill{font:500 11.5px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:1px 8px}
+details.opt .optbody{padding:2px 14px 12px}
+.pbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.crop{position:relative;width:min(300px,100%);aspect-ratio:1;margin:14px auto 0;overflow:hidden;background:#20242f;border-radius:10px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.crop.drag{cursor:grabbing}
+.crop img{position:absolute;max-width:none;pointer-events:none;-webkit-user-drag:none}
+.crop .frame{position:absolute;inset:0;pointer-events:none;box-shadow:0 0 0 999px rgba(0,0,0,.55);border-radius:50%;outline:2px solid rgba(255,255,255,.85);outline-offset:-2px}
+.crop .frame.sq{border-radius:8.5%}
+.zoomrow{display:flex;align-items:center;gap:10px;margin:14px auto 0;max-width:300px}
+.zoomrow input[type=range]{flex:1;min-width:0}
+.adj{margin:14px auto 0;max-width:300px;font-size:14px}.adj>*{margin-top:10px}.adj summary::-webkit-details-marker{display:none}.adj>summary{margin-top:0;text-align:center}
+.adj .row2{display:flex;align-items:center;gap:10px}
+.adj .row2 label{width:84px;flex:none}
+.adj input[type=range]{flex:1;min-width:0}
+.adj .chk{display:flex;align-items:center;gap:8px}
+.adj .btns{display:flex;flex-wrap:wrap;gap:8px}
+.pe-prev{display:flex;align-items:center;gap:14px;justify-content:center;margin:16px 0}
+.pe-prev canvas{width:72px;height:72px;border:1px solid var(--line);border-radius:50%}
+.pe-prev canvas.sq{border-radius:8.5%}
+.pgline{position:absolute;left:0;right:0;border-top:2px dashed rgba(36,70,232,.6);pointer-events:none}
+.pgline span{position:absolute;right:10px;top:3px;font:700 12px Arial,sans-serif;color:#2446e8;background:#fff;padding:1px 7px;border-radius:4px}
+
+.how{list-style:none;margin:16px 0;padding:0;display:grid;gap:22px}
+.how h3{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-family:var(--display);font-size:17px}
+.how .n{width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--accent-fg);display:grid;place-items:center;font-size:13px;font-weight:700;font-family:var(--body)}
+.qr{display:flex;justify-content:center;margin:10px 0}
+.qr img{width:260px;max-width:100%;height:auto;display:block;background:#fff;padding:8px;border-radius:10px;border:1px solid var(--line)}
+.qr .missing{border:1px dashed var(--line);border-radius:10px;padding:16px;font-size:13.5px;color:var(--muted);text-align:center}
+input[type=file]{width:100%;font:inherit;font-size:14px;color:var(--fg)}
+.notesbox{background:var(--bg);border-radius:10px;padding:12px 14px;font-size:13.5px}
+.notes{margin:8px 0 0;padding-left:18px;display:grid;gap:6px;color:var(--muted)}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:14px 0 8px;cursor:pointer}
+.agree input{margin-top:3px;width:18px;height:18px;flex:none}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:11px 18px;border-radius:10px;font-size:14px;z-index:30;max-width:calc(100% - 32px);box-shadow:var(--shadow)}
+[hidden]{display:none!important}
+
+@media (max-width:900px){
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .prev,.buy{position:static}
+  .seg{display:flex}
+  .cols.show-edit .prev{display:none}
+  .cols.show-preview .editcol{display:none}
+  .final{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:480px){.two{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
+</style>
+<style id="paper-css"></style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><img class="logo" src="logo.png" alt="Ready CV by Digital Avenue" width="123" height="58"></div>
+    
+  </header>
+  <ol class="steps" id="steps" aria-label="Progress"></ol>
+  <main id="app"><noscript><p>Ready CV needs JavaScript to show the resume templates. Please turn it on in your browser, or contact digitalavenueofficialph@gmail.com.</p></noscript></main>
+</div>
+<div id="overlay" class="overlay" hidden></div>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script type="module">
+import { TEMPLATES, STYLES, SAMPLE, PAPER_CSS, SHOP, LIST_SECTIONS, TEXT_FIELDS, termsList, blankResume, COLORS, emptyEntry, photoShape, esc, initials, resumeHTML } from './resume.js';
+import { JOB_CATEGORIES, findJob, recommend, photoAdvice, pickFor } from './jobs.js';
+
+/* Put your Supabase project address here, for example https://abcdxyz.supabase.co/functions/v1 */
+const API = 'https://YOUR-PROJECT-REF.supabase.co/functions/v1';
+
+document.getElementById('paper-css').textContent = PAPER_CSS;
+
+function cloneSample(){ return JSON.parse(JSON.stringify(SAMPLE)); }
+var S = {step:1, f:{photo:'', cols:'', style:''}, tid:null, data:cloneSample(), token:'', status:'draft', email:'', photoSrc:'', photoView:null, job:'', jobCat:''};
+
+function $(s, r){ return (r||document).querySelector(s); }
+function peso(n){ return '₱' + n; }
+function tpl(){ return TEMPLATES.filter(function(t){ return t.id===S.tid; })[0]; }
+function paid(){ return S.status === 'paid'; }
+function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+
+async function api(name, opts){
+  opts = opts || {};
+  var url = API + '/' + name + (opts.query ? '?' + new URLSearchParams(opts.query) : '');
+  var res = await fetch(url, {
+    method: opts.body ? 'POST' : 'GET',
+    headers: opts.body ? {'Content-Type':'application/json'} : undefined,
+    body: opts.body ? JSON.stringify(opts.body) : undefined
+  });
+  var json = await res.json().catch(function(){ return {}; });
+  if (!res.ok) throw new Error(json.error || 'Something went wrong. Please try again.');
+  return json;
+}
+
+/* ---------- sheet rendering ---------- */
+/* A4 at 96 dpi is 794 x 1123 px. The page grows taller when the resume runs onto more pages. */
+var PAGE_H = 1123, PAGE_MARGIN = 53, PAGE_BODY = PAGE_H - 2*PAGE_MARGIN;
+/* mode: 'none' | 'edit' (light watermark) | 'full' */
+function sheetHTML(t, d, mode, crop){
+  return '<div class="fit"'+(crop?' data-crop="1"':'')+'><div class="sheet">'+resumeHTML(t,d)+(mode==='none' ? '' : '<div class="wm '+(mode==='edit'?'edit':'')+'"></div>')+'</div></div>';
+}
+function sizeFit(el){
+  var w = el.clientWidth, inner = el.firstElementChild;
+  if (!w || !inner) return;
+  var s = w/794;
+  inner.style.transform = 'scale('+s+')';
+  var h = el.dataset.crop ? PAGE_H : Math.max(PAGE_H, inner.offsetHeight);
+  el.style.height = (h*s)+'px';
+}
+var ro = new ResizeObserver(function(entries){
+  entries.forEach(function(en){ sizeFit(en.target.classList.contains('fit') ? en.target : en.target.parentNode); });
+});
+function watch(root){
+  (root||document).querySelectorAll('.fit').forEach(function(el){ ro.observe(el); ro.observe(el.firstElementChild); sizeFit(el); });
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){
+  document.querySelectorAll('.fit').forEach(sizeFit);
+  if (S.step===2 && $('#pv')) updatePreview();
+});
+
+(function(){
+  var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='320' height='220'><text x='160' y='115' text-anchor='middle' transform='rotate(-28 160 110)' font-family='Arial,sans-serif' font-size='21' font-weight='700' fill='rgba(30,40,90,0.17)'>PREVIEW · NOT PAID</text></svg>";
+  document.documentElement.style.setProperty('--wm', 'url("data:image/svg+xml,'+encodeURIComponent(svg)+'")');
+})();
+document.addEventListener('contextmenu', function(e){ if (!paid() && e.target.closest && e.target.closest('.sheet')) e.preventDefault(); });
+document.addEventListener('dragstart', function(e){ if (e.target.closest && e.target.closest('.sheet')) e.preventDefault(); });
+
+var tt;
+function toast(msg){ var el=$('#toast'); el.textContent=msg; el.hidden=false; clearTimeout(tt); tt=setTimeout(function(){ el.hidden=true; },4500); }
+
+/* ---------- stepper ---------- */
+function renderSteps(){
+  var labels = ['Choose a style','Fill it in','Preview and download'];
+  $('#steps').innerHTML = labels.map(function(l,i){
+    var n = i+1, cls = n===S.step ? 'cur' : (n<S.step ? 'done' : '');
+    var can = !paid() && S.status!=='submitted' && n < S.step;
+    return '<li><button class="'+cls+'" data-step="'+n+'" '+(can?'':'disabled')+'><span class="n">'+(n<S.step?'✓':n)+'</span>'+l+'</button></li>';
+  }).join('');
+}
+$('#steps').addEventListener('click', function(e){
+  var b = e.target.closest('button[data-step]'); if (b && !b.disabled) go(+b.dataset.step);
+});
+function go(n){ S.step = n; render(); window.scrollTo(0,0); }
+function render(){
+  renderSteps();
+  if (S.step===1) viewPick(); else if (S.step===2) viewEdit(); else viewFinal();
+}
+
+/* ---------- step 1: pick a style ---------- */
+var FILTERS = [
+  {key:'photo', label:'Photo',   opts:[['with','With photo'],['without','Without photo']]},
+  {key:'cols',  label:'Columns', opts:[['1','1 Column'],['2','2 Columns']]},
+  {key:'style', label:'Style',   opts:STYLES.map(function(x){ return [x, x]; })}
+];
+function passes(t, f){
+  if (f.photo && (f.photo==='with') !== t.photo) return false;
+  if (f.cols && String(t.cols) !== f.cols) return false;
+  if (f.style && t.style !== f.style) return false;
+  return true;
+}
+function jobRec(){
+  if (!S.job) return null;
+  var c = JOB_CATEGORIES.filter(function(x){ return x.id === S.jobCat; })[0];
+  return c && c.jobs.indexOf(S.job) > -1 ? recommend(c, S.job) : null;
+}
+function jobBox(rec){
+  var cats = '<option value="">Choose a field</option>' + JOB_CATEGORIES.map(function(c){ return '<option value="'+c.id+'"'+(c.id===S.jobCat?' selected':'')+'>'+esc(c.name)+'</option>'; }).join('');
+  var cur = JOB_CATEGORIES.filter(function(x){ return x.id === S.jobCat; })[0];
+  var jobs = '<option value="">'+(cur ? 'Choose your job' : 'Choose a field first')+'</option>' + (cur ? cur.jobs.map(function(j){ return '<option'+(j===S.job?' selected':'')+'>'+esc(j)+'</option>'; }).join('') : '');
+  var out = '<div class="jobbox"><h2 class="jh">What job are you applying for?</h2><p class="jsub">Tell us and we will show the styles that suit it best.</p>'+
+    '<div class="jsel"><label>Field<select id="jobCat">'+cats+'</select></label><label>Job<select id="jobSel"'+(cur?'':' disabled')+'>'+jobs+'</select></label></div>';
+  if (rec) out += '<div class="jrec" aria-live="polite"><strong>Suggested for '+esc(rec.job)+':</strong> '+rec.styles.map(esc).join(', ')+' styles.<br>'+esc(rec.tip)+' '+esc(photoAdvice(rec))+' <button class="linkbtn" data-nojob="1">Show all templates</button></div>';
+  return out + '</div>';
+}
+function viewPick(){
+  var rec = jobRec();
+  var base = rec ? pickFor(rec, TEMPLATES) : TEMPLATES;
+  var f = S.f, items = base.filter(function(t){ return passes(t, f); });
+  var active = !!(f.photo || f.cols || f.style);
+  var preview = rec ? Object.assign({}, SAMPLE, {title: rec.job}) : SAMPLE;
+  var groups = FILTERS.map(function(g){
+    return '<div class="fgroup" role="group" aria-label="'+g.label+'"><span class="flabel">'+g.label+'</span>'+g.opts.map(function(o){
+      var test = {photo:f.photo, cols:f.cols, style:f.style}; test[g.key] = o[0];
+      var n = base.filter(function(t){ return passes(t, test); }).length;
+      return '<button class="fchip" data-f="'+g.key+'" data-v="'+o[0]+'" aria-pressed="'+(f[g.key]===o[0])+'"'+(n===0 && f[g.key]!==o[0] ? ' disabled' : '')+'>'+o[1]+'<span class="c">'+n+'</span></button>';
+    }).join('')+'</div>';
+  }).join('');
+  $('#app').innerHTML =
+    '<p class="backhome"><a href="./">← Back to home</a></p>'+
+    '<h1 class="h">Pick a resume style</h1>'+
+    '<p class="sub">Filter by photo, columns and style, choose the one you like, then type your details and watch the page update as you go.</p>'+
+    jobBox(rec)+'<div class="filters">'+groups+'</div>'+
+    '<div class="fbar"><span class="count" aria-live="polite">Showing '+items.length+' of '+TEMPLATES.length+' templates</span>'+(active ? '<button class="linkbtn" data-clear="1">Clear filters</button>' : '')+'</div>'+
+    (f.style==='ATS' ? '<p class="note">ATS means “applicant tracking system”, the software many employers use to read resumes. These templates are one column with no photo and plain headings, so the software reads them correctly.</p>' : '')+
+    (items.length ? '' : '<p class="note">No template matches all of these filters. Try clearing one.</p>')+
+    '<div class="grid">'+items.map(function(t){
+      return '<article class="card" data-id="'+t.id+'"><button class="thumb" aria-label="Use '+t.name+'">'+sheetHTML(t, preview, 'none', true)+'</button>'+
+        '<div class="meta"><div class="row"><h3>'+t.name+'</h3><span class="price">'+peso(t.price)+'</span></div>'+
+        '<p class="desc">'+esc(t.desc)+'</p>'+'<div class="row"><span class="chip">'+t.style+' · '+(t.photo?'photo':'no photo')+' · '+t.cols+(t.cols===1?' column':' columns')+'</span></div>'+
+        '<button class="btn primary use">Use this style</button></div></article>';
+    }).join('')+'</div>';
+  watch($('#app'));
+}
+
+/* ---------- step 2: the editor ---------- */
+/* What each repeatable section looks like in the form. Limits come from resume.js. */
+var LIST_UI = {
+  experience:{ item:'Job', add:'Add a job', empty:'No jobs added yet. First job or no work history? Skip this and fill in Education and Skills instead.',
+    fields:[
+      {k:'position', label:'Position', ph:'Customer Service Representative', full:true},
+      {k:'company', label:'Company', ph:'Northgate BPO'},
+      {k:'dates', label:'Dates', ph:'2022 – Present'},
+      {k:'details', label:'What you did and achieved', ph:'Resolved 60 calls per shift with a 94% satisfaction score', big:true, full:true, hint:'One achievement per line. Numbers help.'}
+    ]},
+  education:{ item:'School', add:'Add a school', empty:'No schools added yet.',
+    fields:[
+      {k:'degree', label:'Course or degree', ph:'BS Business Administration', full:true},
+      {k:'school', label:'School', ph:'Polytechnic University of the Philippines'},
+      {k:'dates', label:'Year', ph:'2016 – 2020'},
+      {k:'details', label:'Honors or notes (optional)', ph:'Dean’s Lister', big:true, full:true}
+    ]},
+  certifications:{ item:'Certificate', add:'Add a certificate', empty:'No certificates added. This section stays hidden on your resume until you add one.',
+    fields:[
+      {k:'name', label:'Certificate', ph:'Contact Center Services NC II', full:true},
+      {k:'issuer', label:'Issued by', ph:'TESDA'},
+      {k:'date', label:'Date', ph:'2021'}
+    ]},
+  projects:{ item:'Project', add:'Add a project', empty:'No projects added. This section stays hidden on your resume until you add one.',
+    fields:[
+      {k:'name', label:'Project name', ph:'Customer Experience Handbook'},
+      {k:'link', label:'Link (optional)', ph:'yoursite.com/handbook'},
+      {k:'description', label:'What it is and what you did', ph:'Wrote a 60-page handbook used by three teams', big:true, full:true, hint:'One line per point.'}
+    ]},
+  references:{ item:'Reference', add:'Add a reference', empty:'No references added. Many employers ask for them later, so you can leave this empty.',
+    fields:[
+      {k:'name', label:'Name', ph:'Juan Dela Cruz'},
+      {k:'position', label:'Position and company', ph:'Operations Manager, Northgate BPO'},
+      {k:'contact', label:'Email or phone', ph:'juan@example.com', full:true}
+    ]}
+};
+function hasList(name){
+  var keys = Object.keys(LIST_SECTIONS[name].fields);
+  return (S.data[name]||[]).some(function(e){ return keys.some(function(k){ return String(e[k]||'').trim(); }); });
+}
+function field(id, label, ph, hint, big){
+  var v = esc(S.data[id]), max = TEXT_FIELDS[id];
+  return '<div class="f"><label for="f-'+id+'">'+label+'</label>'+
+    (big ? '<textarea id="f-'+id+'" data-k="'+id+'" maxlength="'+max+'" placeholder="'+esc(ph)+'">'+v+'</textarea>'
+         : '<input type="text" id="f-'+id+'" data-k="'+id+'" maxlength="'+max+'" value="'+v+'" placeholder="'+esc(ph)+'">')+
+    (hint ? '<p class="hint">'+hint+'</p>' : '')+'</div>';
+}
+function entryHTML(name, i){
+  var ui = LIST_UI[name], spec = LIST_SECTIONS[name], e = S.data[name][i], n = S.data[name].length;
+  return '<div class="entry" data-list="'+name+'" data-i="'+i+'">'+
+    '<div class="entry-head"><b>'+ui.item+' '+(i+1)+'</b><span class="tools">'+
+      '<button type="button" class="ib" data-act="up" aria-label="Move '+ui.item.toLowerCase()+' '+(i+1)+' up"'+(i===0?' disabled':'')+'>↑</button>'+
+      '<button type="button" class="ib" data-act="down" aria-label="Move '+ui.item.toLowerCase()+' '+(i+1)+' down"'+(i===n-1?' disabled':'')+'>↓</button>'+
+      '<button type="button" class="ib" data-act="del" aria-label="Remove '+ui.item.toLowerCase()+' '+(i+1)+'">Remove</button></span></div>'+
+    '<div class="grid2">'+ui.fields.map(function(f){
+      var id = 'e-'+name+'-'+i+'-'+f.k, max = spec.fields[f.k], v = esc(e[f.k]);
+      return '<div class="f'+(f.full?' full':'')+'"><label for="'+id+'">'+f.label+'</label>'+
+        (f.big ? '<textarea id="'+id+'" data-f="'+f.k+'" maxlength="'+max+'" placeholder="'+esc(f.ph)+'">'+v+'</textarea>'
+               : '<input type="text" id="'+id+'" data-f="'+f.k+'" maxlength="'+max+'" value="'+v+'" placeholder="'+esc(f.ph)+'">')+
+        (f.hint ? '<p class="hint">'+f.hint+'</p>' : '')+'</div>';
+    }).join('')+'</div></div>';
+}
+function listInner(name){
+  var arr = S.data[name];
+  return arr.length ? arr.map(function(_,i){ return entryHTML(name,i); }).join('') : '<p class="emptyhint">'+LIST_UI[name].empty+'</p>';
+}
+function listBlock(name){
+  var ui = LIST_UI[name];
+  return '<div id="list-'+name+'">'+listInner(name)+'</div>'+
+    '<div class="addrow"><button type="button" class="btn" data-add="'+name+'" id="add-'+name+'">+ '+ui.add+'</button><span class="hint" id="cnt-'+name+'"></span></div>';
+}
+function refreshList(name){
+  $('#list-'+name).innerHTML = listInner(name);
+  var max = LIST_SECTIONS[name].max, n = S.data[name].length;
+  $('#add-'+name).disabled = n >= max;
+  $('#cnt-'+name).textContent = n >= max ? 'Limit reached (' + max + ')' : '';
+}
+function optional(id, title, inner, open){
+  return '<details class="opt" id="opt-'+id+'"'+(open?' open':'')+'><summary>'+title+'<span class="optpill">Optional</span></summary><div class="optbody">'+inner+'</div></details>';
+}
+function viewEdit(){
+  var t = tpl(), sq = photoShape(t)==='square';
+  $('#app').innerHTML =
+    '<h1 class="h">Fill in your details</h1>'+
+    '<p class="sub">You picked <b>'+t.name+'</b>. '+esc(t.desc)+' Everything you type shows up on the page right away. Sections you leave empty do not appear on your resume.</p>'+
+    '<div class="seg" id="seg"><button data-tab="edit" aria-pressed="true">Edit</button><button data-tab="preview" aria-pressed="false">Preview</button></div>'+
+    '<div class="cols show-edit" id="cols">'+
+    '<div class="panel editcol"><form id="form" autocomplete="off" onsubmit="return false">'+
+      '<div class="formtop"><span class="hint">The text below is an example.</span><button type="button" class="btn" id="blank">Clear it and start blank</button></div>'+
+      '<fieldset><legend>Your details</legend>'+
+        field('name','Full name','Maria Santos')+field('title','Job title','Customer Service Representative')+
+        '<div class="two">'+field('email','Email','you@email.com')+field('phone','Phone','+63 900 000 0000')+'</div>'+
+        field('location','City or address','Quezon City')+
+      '</fieldset>'+
+      (t.photo ? '<fieldset><legend>Photo</legend><div class="photo"><div class="pthumb'+(sq?' sq':'')+'" id="pthumb"></div>'+
+        '<div class="pbtns"><input type="file" id="photofile" accept="image/*" hidden>'+
+        '<button type="button" class="btn" id="photoadd">Add photo</button> '+
+        '<button type="button" class="btn" id="photoedit" hidden>Adjust</button> '+
+        '<button type="button" class="btn link" id="photoremove" hidden>Remove</button></div></div>'+
+        '<p class="hint">You can drag and zoom the photo to frame your face.</p></fieldset>'
+        : '<fieldset><legend>Photo</legend><p class="hint">'+t.name+' is a no-photo style, a common choice for corporate and overseas applications.</p></fieldset>')+
+      '<fieldset><legend>Colour</legend><div class="swatches" id="swatches"></div>'+
+        '<p class="hint">Not a fan of the colour? Pick another and the resume changes right away. Too-light colours are darkened so the text stays easy to read.</p></fieldset>'+
+      '<fieldset><legend>Professional summary</legend>'+field('summary','Short introduction','Two or three sentences about you','',true)+'</fieldset>'+
+      '<fieldset><legend>Work experience</legend>'+listBlock('experience')+'</fieldset>'+
+      '<fieldset><legend>Education</legend>'+listBlock('education')+'</fieldset>'+
+      '<fieldset><legend>Skills and languages</legend>'+
+        field('skills','Skills','Customer support, MS Excel','Separate with commas. Mix technical and people skills.',true)+
+        field('languages','Languages','Filipino (native), English (fluent)','Separate with commas.')+'</fieldset>'+
+      '<p class="optlead">Add more to stand out. These sections are hidden until you fill them.</p>'+
+      optional('certifications','Certifications', listBlock('certifications'), hasList('certifications'))+
+      optional('projects','Projects', listBlock('projects'), hasList('projects'))+
+      optional('links','Online profiles', field('linkedin','LinkedIn','linkedin.com/in/yourname')+field('portfolio','Portfolio','yourportfolio.com')+field('website','Website','yourwebsite.com'), !!(S.data.linkedin||S.data.portfolio||S.data.website))+
+      optional('references','References', '<p class="hint" style="margin-bottom:10px">Only list people who agreed to be contacted.</p>'+listBlock('references'), hasList('references'))+
+      '<div class="actions"><button type="button" class="btn link" data-step="1">← Change style</button><button type="button" class="btn primary" id="save">Save and preview</button></div>'+
+    '</form></div>'+
+    '<div class="prev"><div class="prevhead"><span>Live preview · '+t.name+'</span><button class="btn primary" id="save2">Save and preview</button></div>'+
+    '<div id="pv"></div><div id="warn"></div></div></div>';
+  Object.keys(LIST_SECTIONS).forEach(refreshList);
+  refreshPhoto(); refreshColor(); updatePreview();
+}
+function refreshColor(){
+  var el = $('#swatches'); if (!el) return;
+  var c = (S.data.color||'').toLowerCase();
+  el.innerHTML = '<button type="button" class="sw own" data-color="" aria-pressed="'+(!c)+'" title="Template colour">Original</button>'+
+    COLORS.map(function(x){ return '<button type="button" class="sw" data-color="'+x+'" style="background:'+x+'" aria-label="Colour '+x+'" aria-pressed="'+(c===x)+'"></button>'; }).join('')+
+    '<label class="sw pick" title="Any colour"><input type="color" id="colorpick" value="'+(c||'#2446e8')+'"><span>Custom</span></label>';
+}
+function updatePreview(){
+  var t = tpl(); if (!t || !$('#pv')) return;
+  $('#pv').innerHTML = sheetHTML(t, S.data, 'edit');
+  watch($('#pv'));
+  var paper = $('#pv .paper'), sheet = $('#pv .sheet');
+  var pages = Math.max(1, Math.ceil((paper.offsetHeight - 2*PAGE_MARGIN - 2) / PAGE_BODY));
+  for (var k=1; k<pages; k++){
+    var y = PAGE_MARGIN + PAGE_BODY*k, line = document.createElement('div');
+    line.className = 'pgline'; line.style.top = y+'px'; line.innerHTML = '<span>Page '+(k+1)+' starts here</span>';
+    sheet.appendChild(line);
+  }
+  var w = $('#warn');
+  if (w.dataset.keep) return;
+  w.innerHTML = pages > 2 ? '<div class="note warn">Your resume is about '+pages+' pages long. Two pages is the usual limit for most jobs. Shorten a few lines if you can.</div>'
+    : (pages === 2 ? '<div class="note info">Your resume runs onto a second page. Entries are never cut in half, so the page break may move a little in the final PDF.</div>' : '');
+}
+
+/* list buttons: add, remove, move */
+function addEntry(name){
+  var spec = LIST_SECTIONS[name]; if (S.data[name].length >= spec.max) return;
+  S.data[name].push(emptyEntry(name)); refreshList(name); updatePreview();
+  var last = $('#list-'+name+' .entry:last-child input, #list-'+name+' .entry:last-child textarea'); if (last) last.focus();
+}
+function changeEntry(name, i, act){
+  var arr = S.data[name];
+  if (act==='del') arr.splice(i,1);
+  else if (act==='up' && i>0){ var a=arr[i]; arr[i]=arr[i-1]; arr[i-1]=a; }
+  else if (act==='down' && i<arr.length-1){ var b=arr[i]; arr[i]=arr[i+1]; arr[i+1]=b; }
+  refreshList(name); updatePreview();
+}
+
+/* ---------- photo: add, drag and zoom, replace, remove ---------- */
+function refreshPhoto(){
+  var th = $('#pthumb'); if (!th) return;
+  th.innerHTML = S.data.photo ? '<img alt="Your photo" src="'+S.data.photo+'">' : esc(initials(S.data.name));
+  var has = !!S.data.photo;
+  $('#photoadd').textContent = has ? 'Replace photo' : 'Add photo';
+  $('#photoedit').hidden = !has; $('#photoremove').hidden = !has;
+}
+function removePhoto(){ S.data.photo=''; S.photoSrc=''; S.photoView=null; refreshPhoto(); updatePreview(); }
+var PE = null, PEOPEN = false;
+function loadForCrop(src, view){
+  var img = new Image();
+  img.onload = function(){ openCrop(img, src, view); };
+  img.onerror = function(){ toast('That picture could not be opened. Try a JPG or PNG.'); };
+  img.src = src;
+}
+function startPhoto(file){
+  if (!file || !/^image\//.test(file.type)) { toast('Choose a picture file (JPG or PNG).'); return; }
+  loadForCrop(URL.createObjectURL(file), null);
+}
+function editPhoto(){
+  var src = S.photoSrc || S.data.photo;
+  if (!src){ $('#photofile').click(); return; }
+  loadForCrop(src, S.photoSrc ? S.photoView : null);
+}
+function openCrop(img, src, view){
+  var t = tpl(), sq = photoShape(t)==='square', o = $('#overlay');
+  PEOPEN = !!(view && (view.b!==1 || view.c!==1 || view.g || view.rot));
+  o.hidden = false;
+  o.innerHTML =
+    '<div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="pe-h"><h2 id="pe-h">Adjust your photo</h2>'+
+    '<p class="hint">Drag the picture to move it. Zoom with the slider, the buttons or your mouse wheel. The frame matches your '+t.name+' style.</p>'+
+    '<div class="crop" id="crop" tabindex="0" role="group" aria-label="Photo frame. Drag to move. Arrow keys move the picture. Plus and minus keys zoom."><img id="cropimg" alt="" draggable="false"><div class="frame'+(sq?' sq':'')+'"></div></div>'+
+    '<div class="zoomrow"><button type="button" class="ib" id="pe-out" aria-label="Zoom out">−</button><input type="range" id="pe-zoom" min="1" max="4" step="0.01" value="1" aria-label="Zoom"><button type="button" class="ib" id="pe-in" aria-label="Zoom in">+</button></div>'+
+    '<details class="adj"'+(PEOPEN?' open':'')+'><summary class="btn" style="list-style:none;cursor:pointer">Formal photo tools</summary>'+
+    '<div class="btns"><button type="button" class="btn primary" id="pe-formal">Formal look</button> <button type="button" class="btn" id="pe-rotl" aria-label="Rotate left">⟲ Rotate</button> <button type="button" class="btn" id="pe-rotr" aria-label="Rotate right">Rotate ⟳</button> <button type="button" class="btn link" id="pe-reset">Reset</button></div>'+
+    '<div class="row2"><label for="pe-bright">Brightness</label><input type="range" id="pe-bright" min="0.7" max="1.4" step="0.01" value="1"></div>'+
+    '<div class="row2"><label for="pe-contrast">Contrast</label><input type="range" id="pe-contrast" min="0.7" max="1.5" step="0.01" value="1"></div>'+
+    '<label class="chk"><input type="checkbox" id="pe-gray"> Black and white</label></details>'+
+    '<div class="pe-prev"><canvas id="pe-canvas" width="144" height="144" class="'+(sq?'sq':'')+'" aria-label="Preview of the final photo"></canvas><span class="hint">This is how your photo<br>will look on the resume.</span></div>'+
+    '<div class="actions"><div><button type="button" class="btn" id="pe-replace">Choose another photo</button> <button type="button" class="btn link" id="pe-remove">Remove photo</button></div>'+
+    '<div><button type="button" class="btn link" id="pe-cancel">Cancel</button> <button type="button" class="btn primary" id="pe-use">Use this photo</button></div></div>'+
+    '<input type="file" id="pe-file" accept="image/*" hidden></div>';
+  var stage = $('#crop'), V = stage.clientWidth, w = img.naturalWidth, h = img.naturalHeight;
+  PE = {orig:img, img:img, src:src, V:V, w:w, h:h, base:V/Math.min(w,h), z:1, ox:0, oy:0, drag:null, b:1, c:1, g:false, rot:0};
+  if (view){ PE.b = view.b||1; PE.c = view.c||1; PE.g = !!view.g; if (view.rot) peSetRot(view.rot); PE.z = view.z; PE.ox = view.nx*V; PE.oy = view.ny*V; }
+  else { PE.ox = (V - w*PE.base)/2; PE.oy = (V - h*PE.base)/2; }
+  peClamp(); peApply(); stage.focus();
+}
+/* rotate in 90 degree steps: the turned picture is redrawn once and used as the source from then on */
+function peSetRot(rot){
+  rot = ((rot%360)+360)%360; PE.rot = rot;
+  if (rot===0){ PE.img = PE.orig; }
+  else {
+    var ow = PE.orig.naturalWidth, oh = PE.orig.naturalHeight, sw = rot===180, c = document.createElement('canvas'), x;
+    c.width = sw ? ow : oh; c.height = sw ? oh : ow; x = c.getContext('2d');
+    x.translate(c.width/2, c.height/2); x.rotate(rot*Math.PI/180); x.drawImage(PE.orig, -ow/2, -oh/2);
+    PE.img = c;
+  }
+  PE.w = PE.img.naturalWidth || PE.img.width; PE.h = PE.img.naturalHeight || PE.img.height;
+  PE.base = PE.V/Math.min(PE.w, PE.h); PE.z = 1; PE.ox = (PE.V - PE.w*PE.base)/2; PE.oy = (PE.V - PE.h*PE.base)/2;
+}
+function peFilterCss(){ return 'brightness('+PE.b+') contrast('+PE.c+') grayscale('+(PE.g?1:0)+')'; }
+function peClamp(){
+  var s = PE.base*PE.z;
+  PE.ox = Math.min(0, Math.max(PE.V - PE.w*s, PE.ox));
+  PE.oy = Math.min(0, Math.max(PE.V - PE.h*s, PE.oy));
+}
+function peApply(){
+  var s = PE.base*PE.z, im = $('#cropimg');
+  im.src = PE.rot ? PE.img.toDataURL() : PE.src; im.style.filter = peFilterCss(); im.style.width = (PE.w*s)+'px'; im.style.height = (PE.h*s)+'px'; im.style.left = PE.ox+'px'; im.style.top = PE.oy+'px';
+  $('#pe-zoom').value = PE.z; $('#pe-bright').value = PE.b; $('#pe-contrast').value = PE.c; $('#pe-gray').checked = PE.g;
+  peDraw($('#pe-canvas'));
+}
+function peDraw(c){
+  var s = PE.base*PE.z, ctx = c.getContext('2d');
+  ctx.fillStyle = '#fff'; ctx.fillRect(0,0,c.width,c.height);
+  var native = 'filter' in ctx;
+  if (native) ctx.filter = peFilterCss();
+  ctx.drawImage(PE.img, -PE.ox/s, -PE.oy/s, PE.V/s, PE.V/s, 0, 0, c.width, c.height);
+  if (!native && (PE.b!==1 || PE.c!==1 || PE.g)){   /* older Safari: adjust the pixels by hand */
+    var d = ctx.getImageData(0,0,c.width,c.height), a = d.data, i, k, v, gr;
+    for (i=0;i<a.length;i+=4){
+      for (k=0;k<3;k++){ v = a[i+k]*PE.b; v = (v-128)*PE.c+128; a[i+k] = v<0?0:v>255?255:v; }
+      if (PE.g){ gr = .299*a[i]+.587*a[i+1]+.114*a[i+2]; a[i]=a[i+1]=a[i+2]=gr; }
+    }
+    ctx.putImageData(d,0,0);
+  }
+}
+/* zoom keeps the point (cx, cy) of the frame where it is */
+function peZoom(z, cx, cy){
+  z = Math.min(4, Math.max(1, z));
+  var old = PE.base*PE.z, px = (cx-PE.ox)/old, py = (cy-PE.oy)/old;
+  PE.z = z; var s = PE.base*PE.z;
+  PE.ox = cx - px*s; PE.oy = cy - py*s;
+  peClamp(); peApply();
+}
+function peUse(){
+  var c = document.createElement('canvas'); c.width = c.height = 480; peDraw(c);
+  S.data.photo = c.toDataURL('image/jpeg', .88);
+  S.photoSrc = PE.src; S.photoView = {z:PE.z, nx:PE.ox/PE.V, ny:PE.oy/PE.V, b:PE.b, c:PE.c, g:PE.g, rot:PE.rot};
+  closeOverlay(); refreshPhoto(); updatePreview();
+}
+
+/* ---------- save ---------- */
+async function saveClick(){
+  if (!S.data.name.trim()){
+    var w = $('#warn'); w.dataset.keep = '1';
+    w.innerHTML = '<div class="note bad">Add your name first so we can show your resume.</div>';
+    var f = $('#f-name'); if (f) f.focus(); return;
+  }
+  var btns = document.querySelectorAll('#save,#save2');
+  btns.forEach(function(b){ b.disabled = true; b.textContent = 'Saving…'; });
+  try {
+    var r = await api('save-resume', {body:{templateId:S.tid, data:S.data, token:S.token}});
+    S.token = r.token; S.status = 'draft';
+    go(3);
+  } catch (e) {
+    btns.forEach(function(b){ b.disabled = false; b.textContent = 'Save and preview'; });
+    var w2 = $('#warn'); w2.dataset.keep = '1'; w2.innerHTML = '<div class="note bad">'+esc(e.message)+'</div>';
+  }
+}
+
+/* ---------- step 3 ---------- */
+function supportLine(){ return ' Need help? Contact us: ' + esc(SHOP.contact) + '.'; }
+function viewFinal(){
+  var t = tpl(), st = S.status, isPaid = st==='paid', waiting = st==='submitted';
+  var title = isPaid ? 'Your resume is ready' : (waiting ? 'We are checking your payment' : 'This is your finished resume');
+  var sub = isPaid ? 'Payment confirmed. Your PDF has no watermark.'
+    : (waiting ? 'Your resume is saved. The watermark comes off once we confirm your payment.'
+    : 'Check every detail. The watermark is not on the downloaded file after payment.');
+  var note = '';
+  if (waiting) note = '<div class="note warn">Receipt received. We will email <b>'+esc(S.email)+'</b> '+esc(SHOP.turnaround)+'. '+esc(SHOP.outsideHours)+' You can close this page. It also updates by itself while it is open.</div>';
+  else if (st==='rejected') note = '<div class="note bad">We could not confirm your payment. Check that the reference number and amount match your payment receipt, then send it again.'+supportLine()+'</div>';
+  var action;
+  if (isPaid) action = '<button class="btn primary block" id="dl">Download PDF</button><div class="actions"><button class="btn link" id="again">Make another resume</button></div>';
+  else if (waiting) action = '<button class="btn block" disabled>Waiting for confirmation</button>';
+  else action = '<button class="btn primary block" id="buy">'+(st==='rejected' ? 'Send receipt again' : 'Pay '+peso(t.price)+' and download')+'</button>'+
+    '<div class="actions"><button class="btn link" data-step="2">← Back to editing</button></div>';
+  $('#app').innerHTML =
+    '<h1 class="h">'+title+'</h1><p class="sub">'+sub+'</p>'+
+    '<div class="final"><div>'+sheetHTML(t, S.data, isPaid ? 'none' : 'full')+'</div>'+
+    '<aside class="panel buy">'+
+      (isPaid ? '<span class="badge">Paid</span>' : '')+
+      '<h2>'+t.name+' · '+t.style+'</h2>'+
+      '<dl class="kv"><dt>File</dt><dd>PDF, A4</dd><dt>Template</dt><dd>'+t.name+'</dd><dt>Price</dt><dd>'+peso(t.price)+'</dd></dl>'+
+      note+
+      '<ul class="ticks"><li>Real A4 PDF with selectable text</li><li>No account or sign-in</li><li>One payment, no subscription</li></ul>'+
+      (isPaid || waiting ? '' : '<p class="hint" style="margin:0 0 14px">Pay by QR. Your PDF is emailed '+esc(SHOP.turnaround)+' after we confirm your payment.</p>')+
+      action+
+    '</aside></div>';
+  watch($('#app'));
+}
+
+async function downloadPdf(){
+  var btn = $('#dl'); btn.disabled = true; btn.textContent = 'Preparing your PDF…';
+  try {
+    for (var i=0; i<20; i++){
+      var r = await api('order-status', {query:{token:S.token}});
+      if (r.downloadUrl){
+        var a = document.createElement('a'); a.href = r.downloadUrl; a.rel = 'noopener';
+        document.body.appendChild(a); a.click(); a.remove();
+        btn.disabled = false; btn.textContent = 'Download PDF'; return;
+      }
+      await sleep(3000);
+    }
+    toast('Your PDF is taking longer than usual. Try again in a minute.');
+  } catch (e) { toast(e.message); }
+  btn.disabled = false; btn.textContent = 'Download PDF';
+}
+
+/* ---------- events ---------- */
+$('#app').addEventListener('click', function(e){
+  var id = e.target.id, ds = e.target.dataset || {};
+  if (S.step===1){
+    var fc = e.target.closest('[data-f]');
+    if (fc){ var k = fc.dataset.f; S.f[k] = S.f[k] === fc.dataset.v ? '' : fc.dataset.v; viewPick(); return; }
+    if (e.target.closest('[data-nojob]')){ S.job = ''; S.jobCat = ''; viewPick(); return; }
+    if (e.target.closest('[data-clear]')){ S.f = {photo:'', cols:'', style:''}; viewPick(); return; }
+    var card = e.target.closest('.card');
+    if (card){ S.tid = card.dataset.id; if (S.job && S.data.title === SAMPLE.title) S.data.title = S.job; S.data.color = ''; S.token = ''; S.status = 'draft'; go(2); }
+  } else if (S.step===2){
+    var sw = e.target.closest('[data-color]'); if (sw){ S.data.color = sw.dataset.color; refreshColor(); updatePreview(); return; }
+    var add = e.target.closest('[data-add]'); if (add){ addEntry(add.dataset.add); return; }
+    var act = e.target.closest('[data-act]');
+    if (act){ var en = act.closest('.entry'); changeEntry(en.dataset.list, +en.dataset.i, act.dataset.act); return; }
+    if (id==='save' || id==='save2') saveClick();
+    else if (id==='blank'){ var keepColor = S.data.color; S.data = blankResume(); S.data.color = keepColor; S.photoSrc=''; S.photoView=null; viewEdit(); $('#f-name').focus(); }
+    else if (id==='photoadd') $('#photofile').click();
+    else if (id==='photoedit') editPhoto();
+    else if (id==='photoremove') removePhoto();
+    else if (ds.tab){
+      $('#cols').className = 'cols show-'+ds.tab;
+      document.querySelectorAll('#seg button').forEach(function(b){ b.setAttribute('aria-pressed', String(b===e.target)); });
+    } else if (ds.step) go(+ds.step);
+  } else if (S.step===3){
+    if (id==='buy') openPay();
+    else if (id==='dl') downloadPdf();
+    else if (id==='again'){ clearInterval(poll); S.status='draft'; S.tid=null; S.token=''; S.data=cloneSample(); S.photoSrc=''; S.photoView=null; history.replaceState(null,'',location.pathname); go(1); }
+    else if (ds.step) go(+ds.step);
+  }
+});
+$('#app').addEventListener('input', function(e){
+  if (S.step!==2) return;
+  var t = e.target;
+  if (t.id==='colorpick'){ S.data.color = t.value; var el = $('#swatches'); el.querySelectorAll('.sw[aria-pressed]').forEach(function(b){ b.setAttribute('aria-pressed','false'); }); updatePreview(); return; }
+  if (t.dataset && t.dataset.k){
+    S.data[t.dataset.k] = t.value;
+    if (t.dataset.k==='name') refreshPhoto();
+  } else if (t.dataset && t.dataset.f){
+    var en = t.closest('.entry'); S.data[en.dataset.list][+en.dataset.i][t.dataset.f] = t.value;
+  } else return;
+  var w = $('#warn'); if (w) delete w.dataset.keep;
+  updatePreview();
+});
+$('#app').addEventListener('change', function(e){
+  if (e.target.id==='photofile'){ var f = e.target.files[0]; e.target.value = ''; startPhoto(f); }
+});
+
+/* ---------- shared overlay: photo editor and payment window ---------- */
+function closeOverlay(){ $('#overlay').hidden = true; $('#overlay').innerHTML=''; PE = null; }
+var overlayDown = false;
+$('#overlay').addEventListener('pointerdown', function(e){
+  overlayDown = e.target.id==='overlay';
+  var st = e.target.closest && e.target.closest('#crop');
+  if (st && PE){ st.setPointerCapture(e.pointerId); PE.drag = {x:e.clientX, y:e.clientY}; st.classList.add('drag'); }
+});
+$('#overlay').addEventListener('pointermove', function(e){
+  if (!PE || !PE.drag) return;
+  PE.ox += e.clientX - PE.drag.x; PE.oy += e.clientY - PE.drag.y; PE.drag = {x:e.clientX, y:e.clientY};
+  peClamp(); peApply();
+});
+function endDrag(){ if (PE){ PE.drag = null; var st = $('#crop'); if (st) st.classList.remove('drag'); } }
+$('#overlay').addEventListener('pointerup', endDrag);
+$('#overlay').addEventListener('pointercancel', endDrag);
+$('#overlay').addEventListener('wheel', function(e){
+  if (!PE || !e.target.closest('#crop')) return;
+  e.preventDefault();
+  var r = $('#crop').getBoundingClientRect();
+  peZoom(PE.z * (e.deltaY < 0 ? 1.08 : 1/1.08), e.clientX - r.left, e.clientY - r.top);
+}, {passive:false});
+$('#overlay').addEventListener('input', function(e){
+  if (!PE) return;
+  if (e.target.id==='pe-zoom') peZoom(+e.target.value, PE.V/2, PE.V/2);
+  else if (e.target.id==='pe-bright'){ PE.b = +e.target.value; peApply(); }
+  else if (e.target.id==='pe-contrast'){ PE.c = +e.target.value; peApply(); }
+});
+$('#overlay').addEventListener('keydown', function(e){
+  if (!PE || !e.target.closest('#crop')) return;
+  var step = 12, k = e.key, handled = true;
+  if (k==='ArrowLeft') PE.ox += step; else if (k==='ArrowRight') PE.ox -= step;
+  else if (k==='ArrowUp') PE.oy += step; else if (k==='ArrowDown') PE.oy -= step;
+  else if (k==='+' || k==='=') { peZoom(PE.z*1.1, PE.V/2, PE.V/2); return e.preventDefault(); }
+  else if (k==='-') { peZoom(PE.z/1.1, PE.V/2, PE.V/2); return e.preventDefault(); }
+  else handled = false;
+  if (handled){ e.preventDefault(); peClamp(); peApply(); }
+});
+$('#overlay').addEventListener('change', function(e){
+  if (PE && e.target.id==='pe-gray'){ PE.g = e.target.checked; peApply(); return; }
+  if (e.target.id==='pe-file'){ var f = e.target.files[0]; e.target.value = ''; startPhoto(f); }
+});
+
+/* ---------- pay by QR, then send the receipt ---------- */
+function toReceipt(file){
+  return new Promise(function(resolve, reject){
+    var r = new FileReader();
+    r.onerror = function(){ reject(new Error('That file could not be read.')); };
+    r.onload = function(){
+      var img = new Image();
+      img.onerror = function(){ reject(new Error('That file is not a picture. Upload a screenshot or photo of your receipt.')); };
+      img.onload = function(){
+        var tries = [[1400,.8],[1100,.7],[900,.6]];
+        for (var i=0; i<tries.length; i++){
+          var k = Math.min(1, tries[i][0] / Math.max(img.width, img.height));
+          var c = document.createElement('canvas'); c.width = Math.round(img.width*k); c.height = Math.round(img.height*k);
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          var url = c.toDataURL('image/jpeg', tries[i][1]);
+          if (url.length <= 650000 || i === tries.length-1) { resolve(url); return; }
+        }
+      };
+      img.src = r.result;
+    };
+    r.readAsDataURL(file);
+  });
+}
+function openPay(){
+  var t = tpl(), o = $('#overlay');
+  o.hidden = false;
+  o.innerHTML =
+    '<div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="ck-h">'+
+    '<h2 id="ck-h">Pay and send your receipt</h2><div class="hint">'+t.name+' resume · PDF · '+peso(t.price)+'</div>'+
+    '<ol class="how">'+
+      '<li><h3><span class="n">1</span>Pay '+peso(t.price)+' by QR</h3>'+
+        '<p class="hint">Scan this QR with your banking or e-wallet app, enter the amount <b>'+peso(t.price)+'</b> and pay.</p>'+
+        '<div class="qr"><img id="qrimg" src="pay-qr.png" alt="QR code for payment"></div>'+
+        '<p class="hint">Paying from this phone? Save the QR image (press and hold it) and look for an option to scan from your photos in your payment app, or scan from another screen.</p></li>'+
+      '<li><h3><span class="n">2</span>Send your receipt</h3>'+
+        '<div class="f"><label for="ck-email">Email for your resume</label><input type="email" id="ck-email" value="'+esc(S.email||S.data.email||'')+'" placeholder="you@email.com" autocomplete="email"></div>'+
+        '<div class="f"><label for="ck-ref">Payment reference number</label><input type="text" id="ck-ref" placeholder="Copy it from your payment receipt" autocomplete="off" autocapitalize="characters"><p class="hint">Type it exactly as shown. Each number can be used once.</p></div>'+
+        '<div class="f"><label for="ck-file">Screenshot or photo of the receipt</label><input type="file" id="ck-file" accept="image/*"></div></li>'+
+    '</ol>'+
+    '<div class="notesbox"><b>Before you send</b><ul class="notes">'+termsList().map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+'</ul>'+
+      '<p class="hint" style="margin-top:8px">Questions? '+esc(SHOP.contact)+'</p></div>'+
+    '<label class="agree"><input type="checkbox" id="ck-agree"><span>I have read the notes above.</span></label>'+
+    '<p class="err" id="ck-err" hidden></p>'+
+    '<button class="btn primary block" id="ck-send">Send receipt</button>'+
+    '<div class="actions" style="justify-content:center"><button class="btn link" id="ck-x">Cancel</button></div></div>';
+  var q = $('#qrimg');
+  q.onerror = function(){ q.parentNode.innerHTML = '<div class="missing">The payment QR is not available right now.'+supportLine()+'</div>'; };
+  $('#ck-email').focus();
+}
+$('#overlay').addEventListener('click', async function(e){
+  var id = e.target.id;
+  if (id==='overlay'){ if (overlayDown) closeOverlay(); return; }
+  if (id==='ck-x'){ closeOverlay(); return; }
+  /* photo editor buttons */
+  if (id==='pe-cancel'){ closeOverlay(); return; }
+  if (id==='pe-use'){ peUse(); return; }
+  if (id==='pe-remove'){ removePhoto(); closeOverlay(); return; }
+  if (id==='pe-replace'){ $('#pe-file').click(); return; }
+  if (PE && (id==='pe-rotl' || id==='pe-rotr')){ peSetRot(PE.rot + (id==='pe-rotr' ? 90 : -90)); peClamp(); peApply(); return; }
+  if (PE && id==='pe-formal'){ PE.b = 1.06; PE.c = 1.12; PE.g = false; peApply(); return; }
+  if (PE && id==='pe-reset'){ PE.b = 1; PE.c = 1; PE.g = false; peSetRot(0); peApply(); return; }
+  if (id==='pe-in'){ peZoom(PE.z*1.15, PE.V/2, PE.V/2); return; }
+  if (id==='pe-out'){ peZoom(PE.z/1.15, PE.V/2, PE.V/2); return; }
+  /* payment window */
+  if (id!=='ck-send') return;
+  var err = $('#ck-err'), em = $('#ck-email').value.trim(), ref = $('#ck-ref').value.trim(), file = $('#ck-file').files[0];
+  function fail(msg, sel){ err.textContent = msg; err.hidden = false; if (sel) $(sel).focus(); }
+  err.hidden = true;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) return fail('Enter a valid email address.', '#ck-email');
+  if (!/^[A-Za-z0-9 -]{6,40}$/.test(ref)) return fail('Enter the reference number from your payment receipt (letters and numbers, 6 to 40 characters).', '#ck-ref');
+  if (!file) return fail('Upload a screenshot or photo of your receipt.', '#ck-file');
+  if (!$('#ck-agree').checked) return fail('Tick the box to confirm you have read the notes.', '#ck-agree');
+  var btn = e.target; btn.disabled = true; btn.textContent = 'Sending…';
+  try {
+    var receipt = await toReceipt(file);
+    var r = await api('submit-payment', {body:{token:S.token, email:em, reference:ref, receipt:receipt}});
+    S.email = em; S.status = r.status || 'submitted';
+    closeOverlay();
+    history.replaceState(null, '', '?order=' + S.token);
+    render(); window.scrollTo(0,0);
+    if (S.status==='submitted') watchStatus();
+  } catch (ex) {
+    fail(ex.message);
+    btn.disabled = false; btn.textContent = 'Send receipt';
+  }
+});
+document.addEventListener('keydown', function(e){ if (e.key==='Escape' && !$('#overlay').hidden) closeOverlay(); });
+
+/* ---------- waiting for approval: the page updates by itself ---------- */
+var poll;
+function watchStatus(){
+  clearInterval(poll);
+  poll = setInterval(async function(){
+    if (S.status!=='submitted'){ clearInterval(poll); return; }
+    try {
+      var r = await api('order-status', {query:{token:S.token}});
+      if (r.status !== S.status){ S.status = r.status; clearInterval(poll); render(); window.scrollTo(0,0); }
+    } catch (_) { /* try again at the next tick */ }
+  }, 20000);
+}
+
+/* ---------- opening the page from the emailed link, or after a refresh ---------- */
+document.addEventListener('change', function(e){
+  if (e.target.id === 'jobCat'){ S.jobCat = e.target.value; S.job = ''; viewPick(); var j = $('#jobSel'); if (j && S.jobCat) j.focus(); }
+  else if (e.target.id === 'jobSel'){ S.job = e.target.value; viewPick(); }
+});
+async function boot(){
+  var qj = findJob(new URLSearchParams(location.search).get('job'));
+  if (qj){ S.job = qj.job; S.jobCat = qj.cat; }
+  var tok = new URLSearchParams(location.search).get('order');
+  if (!tok){ render(); return; }
+  try {
+    var r = await api('order-status', {query:{token:tok}});
+    S.token = tok; S.tid = r.templateId; S.data = Object.assign(blankResume(), r.resume);
+    S.status = r.status; S.email = r.email || ''; S.step = 3;
+    render();
+    if (S.status==='submitted') watchStatus();
+  } catch (e) {
+    render(); toast('We could not find that order. Start a new resume below.');
+  }
+}
+boot();
+</script>
+</body>
+</html>
