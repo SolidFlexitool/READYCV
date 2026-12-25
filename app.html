@@ -81,6 +81,8 @@ h1.h{font-family:var(--display);font-size:clamp(28px,4.4vw,42px);line-height:1.0
 .waitbox{background:#fff8e6;border:1px solid #f2d38a;border-radius:12px;padding:14px 16px;margin:12px 0;font-size:14.5px;line-height:1.55}.waitbox p{margin:8px 0 0}.wtitle{font-weight:800;font-size:17px;margin-bottom:8px}
 .steps3{list-style:none;margin:0;padding:0;display:grid;gap:6px}.steps3 li{display:flex;align-items:center;gap:10px;opacity:.55}.steps3 li span{width:24px;height:24px;border-radius:50%;background:#d9dcea;display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}.steps3 li.done,.steps3 li.now{opacity:1}.steps3 li.done span{background:#1f9d55;color:#fff}.steps3 li.now span{background:#e8a200;color:#fff}.steps3 li.now{font-weight:700}
 .backhome{margin:0 0 10px;font-size:14px}.backhome a{color:inherit;font-weight:600;text-decoration:none}.backhome a:hover{text-decoration:underline}
+.packopt{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px;cursor:pointer}.packopt span{flex:1}.packopt em{font-style:normal;font-size:12px;font-weight:700;color:#1a7f4b;margin-left:6px}.packopt:has(input:checked){border-color:#2446e8;box-shadow:0 0 0 1px #2446e8}
+.impbox{border:1px dashed var(--line);background:var(--surface);border-radius:14px;padding:16px;margin:0 0 16px}.impbox h2{margin:0 0 4px;font-size:18px}.impbox p{margin:0 0 10px;font-size:14px}.impbox .improw{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.impbox .impnote{font-size:13px;opacity:.8;margin-top:8px}.impok{border-left:4px solid #1a7f4b;padding:8px 12px;margin-top:10px;font-size:14px}.impbad{border-left:4px solid #b3261e;padding:8px 12px;margin-top:10px;font-size:14px}
 .jobbox{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:16px;margin:0 0 16px}
 .jh{margin:0 0 2px;font-size:18px}.jsub{margin:0 0 12px;color:var(--muted);font-size:14px}
 .jsel{display:grid;grid-template-columns:1fr 1fr;gap:10px}.jsel label{display:grid;gap:4px;font-size:13px;font-weight:600}
@@ -245,7 +247,7 @@ input[type=file]{width:100%;font:inherit;font-size:14px;color:var(--fg)}
 <div id="toast" class="toast" role="status" hidden></div>
 
 <script type="module">
-import { TEMPLATES, STYLES, SAMPLE, PAPER_CSS, SHOP, LIST_SECTIONS, TEXT_FIELDS, termsList, blankResume, COLORS, emptyEntry, photoShape, esc, initials, resumeHTML } from './resume.js';
+import { TEMPLATES, STYLES, SAMPLE, PAPER_CSS, SHOP, LIST_SECTIONS, TEXT_FIELDS, termsList, blankResume, COLORS, emptyEntry, photoShape, esc, initials, resumeHTML, letterHTML, letterDraft, priceOf, PACK_NAMES, LETTER_PRICE, BUNDLE_LETTER } from './resume.js';
 import { JOB_CATEGORIES, findJob, recommend, photoAdvice, pickFor } from './jobs.js';
 
 /* Put your Supabase project address here, for example https://abcdxyz.supabase.co/functions/v1 */
@@ -284,7 +286,9 @@ async function api(name, opts){
 var PAGE_H = 1123, PAGE_MARGIN = 53, PAGE_BODY = PAGE_H - 2*PAGE_MARGIN;
 /* mode: 'none' | 'edit' (light watermark) | 'full' */
 function sheetHTML(t, d, mode, crop){
-  return '<div class="fit"'+(crop?' data-crop="1"':'')+'><div class="sheet">'+resumeHTML(t,d)+(mode==='none' ? '' : '<div class="wm '+(mode==='edit'?'edit':'')+'"></div>')+'</div></div>';
+  var wm = mode==='none' ? '' : '<div class="wm '+(mode==='edit'?'edit':'')+'"></div>';
+  var pages = crop || !d.pack ? [resumeHTML(t,d)] : d.pack==='letter' ? [letterHTML(t,d)] : [resumeHTML(t,d), letterHTML(t,d)];
+  return pages.map(function(html){ return '<div class="fit"'+(crop?' data-crop="1"':'')+'><div class="sheet">'+html+wm+'</div></div>'; }).join('<p class="hint" style="margin:14px 0 8px">Cover letter</p>');
 }
 function sizeFit(el){
   var w = el.clientWidth, inner = el.firstElementChild;
@@ -359,6 +363,21 @@ function jobBox(rec){
   if (rec) out += '<div class="jrec" aria-live="polite"><strong>Suggested for '+esc(rec.job)+':</strong> '+rec.styles.map(esc).join(', ')+' styles.<br>'+esc(rec.tip)+' '+esc(photoAdvice(rec))+' <button class="linkbtn" data-nojob="1">Show all templates</button></div>';
   return out + '</div>';
 }
+function importBox(){
+  var out = '<div class="impbox"><h2>Already have a resume?</h2><p>Upload it and we will read it, fill in the form for you and suggest templates that fit. You can check and change everything before you pay.</p>'+
+    '<div class="improw"><label class="btn" style="cursor:pointer"><input type="file" id="impfile" accept=".pdf,.docx,.txt,.jpg,.jpeg,.png,.webp,image/*,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" style="position:absolute;opacity:0;width:1px;height:1px">Upload PDF, Word or photo</label><span id="impstat" aria-live="polite"></span></div>'+
+    '<p class="impnote">No soft copy? Take a clear, straight photo or screenshot of your resume (JPG or PNG). Photos are read less accurately, so check the result. Private: your file is read inside your own browser and is not uploaded or saved anywhere.</p>';
+  if (S.imported){
+    var m = S.imported, bits = [];
+    if (m.found.name) bits.push('name'); if (m.found.contact) bits.push('contact details');
+    if (m.found.experience) bits.push(m.found.experience+' job'+(m.found.experience>1?'s':'')); if (m.found.education) bits.push(m.found.education+' education entr'+(m.found.education>1?'ies':'y'));
+    if (m.found.skills) bits.push('skills'); if (m.found.certifications) bits.push('certifications'); if (m.found.achievements) bits.push('achievements'); if (m.found.volunteer) bits.push('volunteer work');
+    out += '<div class="impok"><strong>We read your resume.</strong> Found: '+(bits.join(', ') || 'a little')+'.'+(S.job ? ' It looks like a <strong>'+esc(S.job)+'</strong> resume, so the styles below are sorted for that job.' : '')+' Pick a template and then check every box in the next step, because a computer can make mistakes.</div>';
+  } else if (S.impErr){
+    out += '<div class="impbad">'+esc(S.impErr)+'</div>';
+  }
+  return out + '</div>';
+}
 function viewPick(){
   var rec = jobRec();
   var base = rec ? pickFor(rec, TEMPLATES) : TEMPLATES;
@@ -376,7 +395,7 @@ function viewPick(){
     '<p class="backhome"><a href="./">← Back to home</a> · <a href="#" data-find="1">Already paid? Find my resume</a></p>'+
     '<h1 class="h">Pick a resume style</h1>'+
     '<p class="sub">Filter by photo, columns and style, choose the one you like, then type your details and watch the page update as you go.</p>'+
-    jobBox(rec)+'<div class="filters">'+groups+'</div>'+
+    importBox()+jobBox(rec)+'<div class="filters">'+groups+'</div>'+
     '<div class="fbar"><span class="count" aria-live="polite">Showing '+items.length+' of '+TEMPLATES.length+' templates</span>'+(active ? '<button class="linkbtn" data-clear="1">Clear filters</button>' : '')+'</div>'+
     (f.style==='ATS' ? '<p class="note">ATS means “applicant tracking system”, the software many employers use to read resumes. These templates are one column with no photo and plain headings, so the software reads them correctly.</p>' : '')+
     (items.length ? '' : '<p class="note">No template matches all of these filters. Try clearing one.</p>')+
@@ -411,6 +430,13 @@ var LIST_UI = {
       {k:'name', label:'Certificate', ph:'Contact Center Services NC II', full:true},
       {k:'issuer', label:'Issued by', ph:'TESDA'},
       {k:'date', label:'Date', ph:'2021'}
+    ]},
+  volunteer:{ item:'Activity', add:'Add volunteer work or an activity', empty:'Nothing added yet. This section stays hidden on your resume until you add one.',
+    fields:[
+      {k:'role', label:'Your role', ph:'Volunteer Coordinator', full:true},
+      {k:'organization', label:'Organization', ph:'Red Cross Philippines'},
+      {k:'dates', label:'Dates', ph:'2021 – 2023'},
+      {k:'details', label:'What you did', ph:'Organized 4 community feeding programs for 300+ families', big:true, full:true, hint:'One line per point.'}
     ]},
   projects:{ item:'Project', add:'Add a project', empty:'No projects added. This section stays hidden on your resume until you add one.',
     fields:[
@@ -469,6 +495,22 @@ function refreshList(name){
 function optional(id, title, inner, open){
   return '<details class="opt" id="opt-'+id+'"'+(open?' open':'')+'><summary>'+title+'<span class="optpill">Optional</span></summary><div class="optbody">'+inner+'</div></details>';
 }
+function packBox(){
+  var t = tpl(), p = S.data.pack || '', save = t.price + LETTER_PRICE - (t.price + BUNDLE_LETTER);
+  function opt(v, label, price, extra){
+    return '<label class="packopt"><input type="radio" name="pack" value="'+v+'"'+(p===v?' checked':'')+'><span>'+label+(extra?' <em>'+extra+'</em>':'')+'</span><b>'+peso(price)+'</b></label>';
+  }
+  var out = '<p class="hint">Want a matching cover letter? We write a draft from your details, in the same design. You can change every word.</p>'+
+    opt('', 'Resume only', t.price) + opt('bundle', 'Resume + cover letter', t.price + BUNDLE_LETTER, 'save '+peso(save)) + opt('letter', 'Cover letter only', LETTER_PRICE);
+  if (p){
+    out += '<div class="two">'+field('lcompany','Company you are applying to','Northgate BPO')+field('lposition','Position you want', S.data.title || 'Customer Service Representative')+'</div>'+
+      field('lmanager','Hiring manager’s name (optional)','Ms. Reyes')+
+      '<div class="f"><label for="f-ltext">Your letter</label><textarea id="f-ltext" data-k="ltext" maxlength="'+TEXT_FIELDS.ltext+'" style="min-height:260px">'+esc(S.data.ltext || letterDraft(S.data))+'</textarea>'+
+      '<p class="hint">Start a line with “- ” to make a bullet. Leave a blank line between paragraphs.</p>'+
+      '<button type="button" class="btn link" id="lreset">Rewrite from my details</button></div>';
+  }
+  return out;
+}
 function viewEdit(){
   var t = tpl(), sq = photoShape(t)==='square';
   $('#app').innerHTML =
@@ -493,12 +535,15 @@ function viewEdit(){
       '<fieldset><legend>Colour</legend><div class="swatches" id="swatches"></div>'+
         '<p class="hint">Not a fan of the colour? Pick another and the resume changes right away. Too-light colours are darkened so the text stays easy to read.</p></fieldset>'+
       '<fieldset><legend>Professional summary</legend>'+field('summary','Short introduction','Two or three sentences about you','',true)+'</fieldset>'+
+      '<fieldset><legend>Key achievements</legend>'+field('achievements','Your best results','Top performer 3 quarters in a row\nTrained 8 new hires\nReduced complaints by 20%','One achievement per line. Short lines with numbers work best.',true)+'</fieldset>'+
       '<fieldset><legend>Work experience</legend>'+listBlock('experience')+'</fieldset>'+
       '<fieldset><legend>Education</legend>'+listBlock('education')+'</fieldset>'+
       '<fieldset><legend>Skills and languages</legend>'+
         field('skills','Skills','Customer support, MS Excel','Separate with commas. Mix technical and people skills.',true)+
         field('languages','Languages','Filipino (native), English (fluent)','Separate with commas.')+'</fieldset>'+
+      '<fieldset><legend>Cover letter</legend>'+packBox()+'</fieldset>'+
       '<p class="optlead">Add more to stand out. These sections are hidden until you fill them.</p>'+
+      optional('volunteer','Volunteer work and activities', listBlock('volunteer'), hasList('volunteer'))+
       optional('certifications','Certifications', listBlock('certifications'), hasList('certifications'))+
       optional('projects','Projects', listBlock('projects'), hasList('projects'))+
       optional('links','Online profiles', field('linkedin','LinkedIn','linkedin.com/in/yourname')+field('portfolio','Portfolio','yourportfolio.com')+field('website','Website','yourwebsite.com'), !!(S.data.linkedin||S.data.portfolio||S.data.website))+
@@ -530,6 +575,9 @@ function updatePreview(){
   }
   var w = $('#warn');
   if (w.dataset.keep) return;
+  var letter = S.data.pack==='letter' ? paper : document.querySelectorAll('#pv .paper')[1];
+  if (letter && letter.offsetHeight - 2*PAGE_MARGIN - 2 > PAGE_BODY){ w.innerHTML = '<div class="note warn">Your cover letter is longer than one page. Shorten it a little.</div>'; return; }
+  if (S.data.pack==='letter'){ w.innerHTML = ''; return; }
   w.innerHTML = pages > 2 ? '<div class="note warn">Your resume is about '+pages+' pages long. Two pages is the usual limit for most jobs. Shorten a few lines if you can.</div>'
     : (pages === 2 ? '<div class="note info">Your resume runs onto a second page. Entries are never cut in half, so the page break may move a little in the final PDF.</div>' : '');
 }
@@ -663,6 +711,7 @@ async function saveClick(){
   btns.forEach(function(b){ b.disabled = true; b.textContent = 'Saving…'; });
   try {
     var r = await api('save-resume', {body:{templateId:S.tid, data:S.data, token:S.token}});
+    if (S.data.pack && r.price !== priceOf(tpl(), S.data)) throw new Error('The cover letter is not available yet. Please choose “Resume only” or message us.');
     S.token = r.token; S.status = 'draft'; remember(S.token);
     go(3);
   } catch (e) {
@@ -726,7 +775,7 @@ function viewFinal(){
   var action;
   if (isPaid) action = '<button class="btn primary block" id="dl">Download PDF</button><div class="actions"><button class="btn link" id="again">Make another resume</button></div>';
   else if (waiting) action = '<button class="btn block" disabled>Waiting for confirmation</button>';
-  else action = '<button class="btn primary block" id="buy">'+(st==='rejected' ? 'Send receipt again' : 'Pay '+peso(t.price)+' and download')+'</button>'+
+  else action = '<button class="btn primary block" id="buy">'+(st==='rejected' ? 'Send receipt again' : 'Pay '+peso(priceOf(t,S.data))+' and download')+'</button>'+
     '<div class="actions"><button class="btn link" data-step="2">← Back to editing</button></div>';
   $('#app').innerHTML =
     '<h1 class="h">'+title+'</h1><p class="sub">'+sub+'</p>'+
@@ -734,7 +783,7 @@ function viewFinal(){
     '<aside class="panel buy">'+
       (isPaid ? '<span class="badge">Paid</span>' : '')+
       '<h2>'+t.name+' · '+t.style+'</h2>'+
-      '<dl class="kv"><dt>File</dt><dd>PDF, A4</dd><dt>Template</dt><dd>'+t.name+'</dd><dt>Price</dt><dd>'+peso(t.price)+'</dd></dl>'+
+      '<dl class="kv"><dt>You get</dt><dd>'+PACK_NAMES[S.data.pack||'']+'</dd><dt>File</dt><dd>PDF, A4</dd><dt>Template</dt><dd>'+t.name+'</dd><dt>Price</dt><dd>'+peso(priceOf(t,S.data))+'</dd></dl>'+
       note+
       '<ul class="ticks"><li>Real A4 PDF with selectable text</li><li>No account or sign-in</li><li>One payment, no subscription</li></ul>'+
       (isPaid || waiting ? '' : '<p class="hint" style="margin:0 0 14px">Pay by QR. After we confirm your payment, your PDF is ready to download on this page '+esc(SHOP.turnaround)+'.</p>')+
@@ -776,7 +825,8 @@ $('#app').addEventListener('click', function(e){
     var act = e.target.closest('[data-act]');
     if (act){ var en = act.closest('.entry'); changeEntry(en.dataset.list, +en.dataset.i, act.dataset.act); return; }
     if (id==='save' || id==='save2') saveClick();
-    else if (id==='blank'){ var keepColor = S.data.color; S.data = blankResume(); S.data.color = keepColor; S.photoSrc=''; S.photoView=null; viewEdit(); $('#f-name').focus(); }
+    else if (id==='lreset'){ S.data.ltext = ''; $('#f-ltext').value = letterDraft(S.data); updatePreview(); }
+    else if (id==='blank'){ var keepColor = S.data.color, keepPack = S.data.pack; S.data = blankResume(); S.data.color = keepColor; S.data.pack = keepPack; S.photoSrc=''; S.photoView=null; viewEdit(); $('#f-name').focus(); }
     else if (id==='photoadd') $('#photofile').click();
     else if (id==='photoedit') editPhoto();
     else if (id==='photoremove') removePhoto();
@@ -795,6 +845,7 @@ $('#app').addEventListener('input', function(e){
   if (S.step!==2) return;
   var t = e.target;
   if (t.id==='colorpick'){ S.data.color = t.value; var el = $('#swatches'); el.querySelectorAll('.sw[aria-pressed]').forEach(function(b){ b.setAttribute('aria-pressed','false'); }); updatePreview(); return; }
+  if (t.name==='pack'){ S.data.pack = t.value; viewEdit(); var on = $('input[name="pack"]:checked'); if (on) on.focus(); return; }
   if (t.dataset && t.dataset.k){
     S.data[t.dataset.k] = t.value;
     if (t.dataset.k==='name') refreshPhoto();
@@ -802,6 +853,7 @@ $('#app').addEventListener('input', function(e){
     var en = t.closest('.entry'); S.data[en.dataset.list][+en.dataset.i][t.dataset.f] = t.value;
   } else return;
   var w = $('#warn'); if (w) delete w.dataset.keep;
+  var lt = $('#f-ltext'); if (lt && lt !== t && !S.data.ltext) lt.value = letterDraft(S.data);
   updatePreview();
 });
 $('#app').addEventListener('change', function(e){
@@ -879,10 +931,10 @@ function openPay(){
   o.hidden = false;
   o.innerHTML =
     '<div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="ck-h">'+
-    '<h2 id="ck-h">Pay and send your receipt</h2><div class="hint">'+t.name+' resume · PDF · '+peso(t.price)+'</div>'+
+    '<h2 id="ck-h">Pay and send your receipt</h2><div class="hint">'+t.name+' · '+PACK_NAMES[S.data.pack||'']+' · PDF · '+peso(priceOf(t,S.data))+'</div>'+
     '<ol class="how">'+
-      '<li><h3><span class="n">1</span>Pay '+peso(t.price)+' by QR</h3>'+
-        '<p class="hint">Scan this QR with your banking or e-wallet app, enter the amount <b>'+peso(t.price)+'</b> and pay.</p>'+
+      '<li><h3><span class="n">1</span>Pay '+peso(priceOf(t,S.data))+' by QR</h3>'+
+        '<p class="hint">Scan this QR with your banking or e-wallet app, enter the amount <b>'+peso(priceOf(t,S.data))+'</b> and pay.</p>'+
         '<div class="qr"><img id="qrimg" src="pay-qr.png" alt="QR code for payment"></div>'+
         '<p class="hint">Paying from this phone? Save the QR image (press and hold it) and look for an option to scan from your photos in your payment app, or scan from another screen.</p></li>'+
       '<li><h3><span class="n">2</span>Send your receipt</h3>'+
@@ -959,6 +1011,24 @@ document.addEventListener('click', function(e){
   var done = function(){ b.textContent = 'Copied'; setTimeout(function(){ b.textContent = 'Copy link'; }, 2000); };
   if (navigator.clipboard) navigator.clipboard.writeText(inp.value).then(done, function(){ document.execCommand('copy'); done(); });
   else { document.execCommand('copy'); done(); }
+});
+document.addEventListener('change', async function(e){
+  if (e.target.id !== 'impfile' || !e.target.files[0]) return;
+  var file = e.target.files[0], st = $('#impstat'); S.impErr = '';
+  if (st) st.textContent = 'Reading your resume…';
+  try {
+    var mod = await import('./import.js');
+    var lines = await mod.extractLines(file, function(m){ var s2 = $('#impstat'); if (s2) s2.textContent = m; });
+    if (lines.join('').length < 40) throw new Error('We could not find any text in that file. If it is a photo, try a clearer, brighter, straight-on picture, or type your details in the next step.');
+    var r = mod.parseResume(lines);
+    if (!r.readable) throw new Error('We could not make sense of that file. You can still pick a template and type your details.');
+    S.data = Object.assign(blankResume(), r.data, {color: (S.data && S.data.color) || ''});
+    S.imported = {found: r.found};
+    var g = mod.guessJob(r.data.title, lines.join(' '));
+    if (g){ S.job = g.job; S.jobCat = g.cat; }
+  } catch (err){ S.imported = null; S.impErr = (err && err.message) || 'That file could not be read.'; }
+  viewPick();
+  var ib = document.querySelector('.impbox'); if (ib) ib.scrollIntoView({block:'nearest'});
 });
 document.addEventListener('change', function(e){
   if (e.target.id === 'jobCat'){ S.jobCat = e.target.value; S.job = ''; viewPick(); var j = $('#jobSel'); if (j && S.jobCat) j.focus(); }

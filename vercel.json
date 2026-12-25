@@ -34,7 +34,7 @@
       ]
     },
     {
-      "source": "/(resume|jobs).js",
+      "source": "/(resume|jobs|import).js",
       "headers": [
         {
           "key": "Cache-Control",
@@ -48,6 +48,15 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/vendor/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, immutable"
         }
       ]
     }

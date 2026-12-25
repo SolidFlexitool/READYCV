@@ -239,7 +239,9 @@ export const TEMPLATES = [
 export const TEXT_FIELDS = {
   name:80, title:120, email:120, phone:40, location:120,
   linkedin:120, portfolio:120, website:120,
-  summary:1500, skills:1000, languages:400,
+  summary:1500, achievements:1500, skills:1000, languages:400,
+  pack:6,      /* what is being bought: '' resume only, 'bundle' resume + cover letter, 'letter' cover letter only */
+  lcompany:100, lposition:120, lmanager:80, ltext:2000,   /* cover letter; empty ltext means written from the resume details */
   color:7   /* optional colour the customer picked, like #1e3a8a; empty means the template's own colours */
 };
 export const COLOR_RE = /^#[0-9a-f]{6}$/i;
@@ -248,6 +250,7 @@ export const COLORS = ['#1e3a8a','#2563eb','#0e7490','#0f766e','#15803d','#b4530
 export const LIST_SECTIONS = {
   experience:     { max:8, fields:{ position:100, company:100, dates:40, details:1200 } },
   education:      { max:6, fields:{ degree:120, school:120, dates:40, details:600 } },
+  volunteer:      { max:5, fields:{ role:100, organization:100, dates:40, details:600 } },
   projects:       { max:6, fields:{ name:100, link:120, description:700 } },
   certifications: { max:8, fields:{ name:120, issuer:100, date:40 } },
   references:     { max:4, fields:{ name:80, position:100, contact:120 } }
@@ -272,6 +275,7 @@ export const SAMPLE = {
   name:'Maria Santos', title:'Customer Service Representative',
   email:'maria.santos@email.com', phone:'+63 917 000 0000', location:'Quezon City, Metro Manila',
   linkedin:'linkedin.com/in/mariasantos', portfolio:'', website:'',
+  achievements:'',
   summary:'Friendly and reliable support agent with 4 years of experience in call center and retail. Calm under pressure, quick to learn new tools, and focused on solving the problem on the first contact.',
   experience:[
     {position:'Customer Service Representative', company:'Northgate BPO', dates:'2022 – Present',
@@ -285,8 +289,10 @@ export const SAMPLE = {
   skills:'Customer support, Zendesk, Data entry, MS Excel, Typing 65 WPM, Time management',
   languages:'Filipino (native), English (fluent)',
   projects:[],
+  volunteer:[],
   certifications:[{name:'Contact Center Services NC II', issuer:'TESDA', date:'2021'}],
   references:[],
+  pack:'', lcompany:'', lposition:'', lmanager:'', ltext:'',
   color:'',
   photo:''
 };
@@ -320,11 +326,23 @@ export function sanitizeResume(input){
     }
   }
   if (out.color !== '' && !COLOR_RE.test(out.color)) return {ok:false, error:'Invalid colour.'};
+  if (PACKS.indexOf(out.pack) < 0) return {ok:false, error:'Invalid package.'};
   var photo = input.photo == null ? '' : input.photo;
   if (typeof photo !== 'string') return {ok:false, error:'Invalid photo.'};
   if (photo !== '' && (photo.length > PHOTO_MAX || !PHOTO_RE.test(photo))) return {ok:false, error:'The photo must be a JPEG under about 200 KB.'};
   out.photo = photo;
   return {ok:true, data:out};
+}
+
+/* ---------- Prices for the cover letter ----------
+   LETTER_PRICE is the letter on its own; BUNDLE_LETTER is what it adds to a resume (the bundle discount is the difference). */
+export const LETTER_PRICE = 29;
+export const BUNDLE_LETTER = 19;
+export const PACKS = ['', 'bundle', 'letter'];
+export const PACK_NAMES = {'':'Resume', bundle:'Resume + cover letter', letter:'Cover letter'};
+export function priceOf(t, d){
+  var p = d && d.pack;
+  return p === 'letter' ? LETTER_PRICE : p === 'bundle' ? t.price + BUNDLE_LETTER : t.price;
 }
 
 /* The photo frame follows the template: a circle, or a rounded square. */
@@ -378,13 +396,14 @@ var BLOCK = {
   projects: function(e){
     return '<div class="e">'+head2(e.name, link(e.link), 'lk')+lines(e.description).map(function(x){ return '<p>'+esc(x)+'</p>'; }).join('')+'</div>';
   },
+  volunteer: function(e){ return '<div class="e">'+head2(e.role, e.dates)+(e.organization ? '<div class="org">'+esc(e.organization)+'</div>' : '')+bullets(e.details)+'</div>'; },
   certifications: function(e){ return '<div class="e">'+head2(e.name, e.date)+(e.issuer ? '<div class="org">'+esc(e.issuer)+'</div>' : '')+'</div>'; },
   references: function(e){
     return '<div class="e"><b>'+esc(e.name)+'</b>'+(e.position ? '<div class="org">'+esc(e.position)+'</div>' : '')+(e.contact ? '<div class="org">'+esc(e.contact)+'</div>' : '')+'</div>';
   }
 };
 /* Section titles. ATS templates use the exact words recruiter software looks for. */
-var TITLES = {summary:'Profile', experience:'Experience', education:'Education', projects:'Projects', certifications:'Certifications', references:'References', skills:'Skills', languages:'Languages'};
+var TITLES = {achievements:'Key Achievements', volunteer:'Volunteer Experience', summary:'Profile', experience:'Experience', education:'Education', projects:'Projects', certifications:'Certifications', references:'References', skills:'Skills', languages:'Languages'};
 function title(t, key){
   if (t.style === 'ATS'){
     if (key === 'summary') return 'Professional Summary';
@@ -397,6 +416,9 @@ function listSection(t, d, name){
   var inner = arr.map(BLOCK[name]).join('');
   if (name === 'references') inner = '<div class="refs">'+inner+'</div>';
   return '<h2>'+title(t, name)+'</h2>'+inner;
+}
+function achievementsBlock(t, d){
+  var b = bullets(d.achievements); return b ? '<h2>'+title(t,'achievements')+'</h2>'+b : '';
 }
 function sep(t){ return t.style === 'ATS' ? ', ' : '  ·  '; }
 function skillsBlock(t, skills, force){
@@ -411,6 +433,62 @@ function langsBlock(t, langs, asList){
   if (!langs.length) return '';
   var h = '<h2>'+title(t,'languages')+'</h2>';
   return asList ? h+'<ul class="skl">'+langs.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join('')+'</ul>' : h+'<p>'+esc(langs.join(sep(t)))+'</p>';
+}
+
+/* ---------- Cover letter ----------
+   Written only from what the customer typed, so it never claims anything they did not. They can edit every word. */
+function joinList(a){ return a.length > 1 ? a.slice(0,-1).join(', ') + ' and ' + a[a.length-1] : (a[0] || ''); }
+function clipWords(s, n){ s = String(s||'').trim(); return s.length <= n ? s : s.slice(0, n).replace(/\s+\S*$/, '') + '…'; }
+export function letterDraft(d){
+  d = d || {};
+  var pos = String(d.lposition||d.title||'').trim(), co = String(d.lcompany||'').trim();
+  var job = entries(d,'experience')[0], school = entries(d,'education')[0];
+  var out = ['I am writing to apply for ' + (pos ? 'the ' + pos + ' position' : 'an open position') + (co ? ' at ' + co : ' at your company') + '. My resume has the full details of my background.'];
+  if (job && job.position) out.push((/present|current|now/i.test(job.dates||'') ? 'I currently work as ' : 'I most recently worked as ') + (/^[aeiou]/i.test(job.position) ? 'an ' : 'a ') + job.position + (job.company ? ' at ' + job.company : '') + '.');
+  else if (school && school.degree) out.push('My background is in ' + school.degree + (school.school ? ' from ' + school.school : '') + '.');
+  var high = lines(d.achievements);
+  if (!high.length && job) high = lines(job.details);
+  high = high.slice(0,3).map(function(x){ return '- ' + clipWords(x, 150); });
+  if (high.length) out.push('Some highlights of my work:\n' + high.join('\n'));
+  var skills = list(d.skills).slice(0,5);
+  if (skills.length) out.push('My skills include ' + clipWords(joinList(skills), 250) + '.');
+  out.push('I would welcome the chance to talk about how I can contribute to ' + (co || 'your team') + '. Thank you for your time and consideration.');
+  return out.join('\n\n').slice(0, TEXT_FIELDS.ltext);
+}
+function letterBody(text){
+  return String(text).split(/\n\s*\n/).map(function(block){
+    var html = '', items = [];
+    function flush(){ if (items.length){ html += '<ul>'+items.join('')+'</ul>'; items = []; } }
+    block.split('\n').forEach(function(l){
+      l = l.trim(); if (!l) return;
+      if (/^[-•*]\s+/.test(l)) items.push('<li>'+esc(l.replace(/^[-•*]\s+/,''))+'</li>');
+      else { flush(); html += '<p>'+esc(l)+'</p>'; }
+    });
+    flush(); return html;
+  }).join('');
+}
+var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+export function letterDate(){ var x = new Date(Date.now() + 8*3600*1000); return MONTHS[x.getUTCMonth()] + ' ' + x.getUTCDate() + ', ' + x.getUTCFullYear(); }
+/* Same colours, fonts and layout family as the chosen resume template, so the two look like one set. */
+export function letterHTML(t, d){
+  t = themed(t, d);
+  var lightSide = t.layout === 'sideLight';
+  var style = '--ac:'+t.ac+';--pbg:'+paperBg(t)+';--rf:'+(t.serif ? "'Source Serif 4',Georgia,serif" : "'DM Sans',system-ui,sans-serif")+';' +
+    '--tn:'+(t.tint || '#f3f4f7')+';--sx:'+(t.sx || (lightSide ? '#1b1f2a' : '#fff'))+';';
+  var cts = [d.email, d.phone, d.location].filter(Boolean).map(esc).concat([d.linkedin, d.portfolio, d.website].map(link).filter(Boolean));
+  var head = '<h1>'+esc(d.name||'Your Name')+'</h1>'+(d.title ? '<div class="role">'+esc(d.title)+'</div>' : '');
+  var to = [String(d.lmanager||'').trim() || 'Hiring Manager', String(d.lcompany||'').trim()].filter(Boolean).map(esc).join('<br>');
+  var body = '<div class="lt"><p>'+letterDate()+'</p><p>'+to+'</p><p>Dear '+esc(String(d.lmanager||'').trim() || 'Hiring Manager')+',</p>'+
+    letterBody(String(d.ltext||'').trim() || letterDraft(d))+
+    '<p class="sign">Sincerely,<br><br><b>'+esc(d.name||'Your Name')+'</b></p></div>';
+  var cls = 'paper letter l-'+t.layout+' n-'+t.nm;
+  if (t.layout === 'side' || t.layout === 'sideR' || t.layout === 'sideLight'){
+    return '<div class="'+cls+'" style="'+style+'"><aside><h4>Contact</h4>'+cts.map(function(c){ return '<p>'+c+'</p>'; }).join('')+'</aside><main>'+head+body+'</main></div>';
+  }
+  var ct = '<div class="ct">'+cts.map(function(c){ return '<span>'+c+'</span>'; }).join('')+'</div>';
+  if (t.layout === 'topSplit') return '<div class="'+cls+'" style="'+style+'"><header><div class="ht">'+head+ct+'</div></header><div class="body">'+body+'</div></div>';
+  var hd = t.head === 'photoRight' || t.head === 'photoLeft' ? 'left' : t.head;
+  return '<div class="'+cls+' hd-'+hd+'" style="'+style+'"><header><div class="ht">'+head+ct+'</div></header><div class="body">'+body+'</div></div>';
 }
 
 /* Background of the whole page. A sidebar colour runs down every page. */
@@ -443,11 +521,11 @@ export function resumeHTML(t, d){
       (links.length ? '<h4>Links</h4>'+links.map(function(c){ return '<p>'+c+'</p>'; }).join('') : '')+
       (skills.length ? '<h4>'+title(t,'skills')+'</h4><ul>'+skills.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join('')+'</ul>' : '')+
       (langs.length ? '<h4>'+title(t,'languages')+'</h4><ul>'+langs.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join('')+'</ul>' : '');
-    var main = listSection(t,d,'experience')+listSection(t,d,'education')+listSection(t,d,'projects')+listSection(t,d,'certifications');
+    var main = achievementsBlock(t,d)+listSection(t,d,'experience')+listSection(t,d,'education')+listSection(t,d,'volunteer')+listSection(t,d,'projects')+listSection(t,d,'certifications');
     return '<div class="'+cls+'" style="'+style+'"><aside>'+side+'</aside><main>'+head+summary+main+refs+'</main></div>';
   }
   if (t.layout === 'topSplit') {
-    var mn = summary+listSection(t,d,'experience')+listSection(t,d,'projects')+refs;
+    var mn = summary+achievementsBlock(t,d)+listSection(t,d,'experience')+listSection(t,d,'volunteer')+listSection(t,d,'projects')+refs;
     var as = listSection(t,d,'education')+skillsBlock(t,skills,'list')+langsBlock(t,langs,true)+listSection(t,d,'certifications');
     return '<div class="'+cls+'" style="'+style+'"><header><div class="ht">'+head+ct+'</div>'+ph+'</header>'+
       '<div class="cols"><div class="mn">'+mn+'</div><div class="as">'+as+'</div></div></div>';
@@ -457,7 +535,7 @@ export function resumeHTML(t, d){
   if (hd === 'center' || hd === 'left') header = '<header>'+ph+text+'</header>';
   else if (hd === 'photoLeft') header = '<header>'+ph+'<div class="ht">'+text+'</div></header>';
   else header = '<header><div class="ht">'+text+'</div>'+ph+'</header>';
-  var body = summary+listSection(t,d,'experience')+listSection(t,d,'education')+listSection(t,d,'projects')+listSection(t,d,'certifications')+
+  var body = summary+achievementsBlock(t,d)+listSection(t,d,'experience')+listSection(t,d,'education')+listSection(t,d,'volunteer')+listSection(t,d,'projects')+listSection(t,d,'certifications')+
     skillsBlock(t,skills)+langsBlock(t,langs,false)+refs;
   return '<div class="'+cls+' hd-'+hd+' s-'+t.sk+'" style="'+style+'">'+header+'<div class="body">'+body+'</div></div>';
 }
@@ -545,6 +623,14 @@ export const PAPER_CSS = `
 .hd-band header .ph{width:128px;height:128px;border:5px solid #fff;background:rgba(255,255,255,.2);color:#fff}
 .hd-card header{display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--tn,#f3f4f7);margin:0 40px 6px;padding:26px 32px;border:0;border-left:6px solid var(--ac);border-radius:6px}
 .hd-card header .ph{width:110px;height:110px}
+
+/* cover letter */
+.paper.letter .lt{margin-top:26px;font-size:13.5px;line-height:1.6}
+.paper.letter .lt p{margin:0 0 12px}
+.paper.letter .lt ul{margin:-4px 0 12px}
+.paper.letter .lt .sign{margin-top:22px;break-inside:avoid}
+.paper.letter.l-topSplit .body{padding:0 44px}
+.letterbreak{break-before:page;page-break-before:always}
 `;
 
 /* ---------- The PDF document (server side) ----------
@@ -561,7 +647,7 @@ export function documentHTML(t, d, fontCss){
     'window.fontsReady=function(){return window.__fonts===true};<\/script>';
   return '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>'+esc(d.name||'Resume')+' - Resume</title>'+fonts+
     '<style>*{-webkit-print-color-adjust:exact;print-color-adjust:exact}html{background:'+paperBg(t)+'}body{margin:0;padding:0}'+PAPER_CSS+'.paper{width:210mm;background:transparent}</style>'+
-    waitScript+'</head><body>'+resumeHTML(t, d)+'</body></html>';
+    waitScript+'</head><body>'+(d.pack === 'letter' ? letterHTML(t, d) : resumeHTML(t, d) + (d.pack === 'bundle' ? '<div class="letterbreak">'+letterHTML(t, d)+'</div>' : ''))+'</body></html>';
 }
 
 /* Shop settings used by the page, the emails and the Telegram alerts.
