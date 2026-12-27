@@ -231,6 +231,7 @@ input[type=file]{width:100%;font:inherit;font-size:14px;color:var(--fg)}
   .final{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:480px){.two{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
+.sug{margin:-4px 0 6px}.sugbox{margin-top:8px}.sugchip{display:block;width:100%;text-align:left;font:inherit;font-size:14px;padding:9px 12px;margin:6px 0;border:1px dashed var(--line);border-radius:10px;background:var(--surface);color:var(--fg);cursor:pointer}.sugchip::before{content:'+ ';font-weight:700}.sugchip:hover{border-style:solid}
 </style>
 <style id="paper-css"></style>
 </head>
@@ -455,6 +456,24 @@ function hasList(name){
   var keys = Object.keys(LIST_SECTIONS[name].fields);
   return (S.data[name]||[]).some(function(e){ return keys.some(function(k){ return String(e[k]||'').trim(); }); });
 }
+/* ---------- ready-made phrases the customer can tap ---------- */
+const PHRASES = {"general":{"summary":["Reliable and organized worker who learns new tasks quickly and follows through.","Friendly team player who communicates clearly and stays calm under pressure."],"bullets":["Completed daily tasks accurately and on time","Worked with the team to meet deadlines","Helped train new team members","Answered questions and solved problems for customers"],"achievements":["Recognized for good attendance","Trusted to handle added responsibilities","Received positive feedback from customers"],"skills":["Communication","Teamwork","Time management","Problem solving","MS Office","Attention to detail"]},"admin":{"summary":["Organized administrative worker skilled in filing, scheduling and encoding.","Detail-focused office assistant who keeps records accurate and easy to find."],"bullets":["Encoded and checked records","Organized files and kept documents up to date","Scheduled meetings and prepared minutes","Answered calls and received visitors"],"achievements":["Improved the office filing system","Kept records complete for audit","Trusted with confidential documents"],"skills":["Data entry","MS Excel","MS Word","Filing","Scheduling","Google Workspace"]},"cs":{"summary":["Customer service representative who listens well and solves problems with patience.","Clear communicator comfortable with voice, chat and email support."],"bullets":["Handled customer calls, chats and emails","Resolved concerns and escalated cases when needed","Recorded each case in the ticketing system","Explained products and policies in plain words"],"achievements":["Received positive customer feedback","Recognized for quality of calls","Helped coach new agents"],"skills":["Customer support","English communication","Ticketing tools","Typing","Active listening","De-escalation"]},"it":{"summary":["IT support worker who troubleshoots hardware, software and network problems.","Developer who builds and maintains websites and enjoys solving technical problems."],"bullets":["Fixed hardware, software and network issues","Set up computers and user accounts","Built and updated website features","Documented problems and solutions"],"achievements":["Reduced repeat issues by documenting fixes","Completed a system or website used by the team","Earned an IT certification"],"skills":["Troubleshooting","Windows","Networking","HTML and CSS","JavaScript","SQL"]},"sales":{"summary":["Sales worker who enjoys helping customers choose and builds repeat business.","Marketing worker who plans content and follows results closely."],"bullets":["Assisted customers and recommended products","Followed up leads by call and message","Created posts and campaign materials","Tracked sales and prepared simple reports"],"achievements":["Met sales targets","Recognized as a top seller","Grew a social media page"],"skills":["Selling","Negotiation","Social media","Canva","CRM","Product knowledge"]},"fin":{"summary":["Accounting worker who is careful with figures and meets deadlines.","Finance graduate skilled in spreadsheets, reconciliation and reporting."],"bullets":["Recorded transactions and checked supporting documents","Reconciled accounts and followed up differences","Prepared payables, receivables or payroll records","Helped prepare financial reports"],"achievements":["Closed month-end tasks on schedule","Helped pass an audit","Passed a licensure or certification exam"],"skills":["Bookkeeping","MS Excel","Reconciliation","Payroll","Accounting software","Accuracy"]},"health":{"summary":["Caring healthcare worker who follows procedures and keeps accurate records.","Patient-focused professional who communicates gently with patients and families."],"bullets":["Assisted patients with their daily needs","Took and recorded vital signs","Followed infection control procedures","Updated patient records accurately"],"achievements":["Received positive feedback from patients or families","Completed additional clinical training","Trusted to guide new staff"],"skills":["Patient care","Documentation","Vital signs","First aid","Empathy","Infection control"]},"eng":{"summary":["Technical worker who follows safety standards and delivers careful work.","Engineering professional experienced in planning, checking and reporting."],"bullets":["Inspected work and reported progress","Maintained and repaired equipment","Prepared drawings, estimates or reports","Followed and promoted safety rules"],"achievements":["Completed project tasks on schedule","Kept a good safety record","Passed a licensure or trade assessment"],"skills":["AutoCAD","Maintenance","Quality control","Safety","Technical reports","Troubleshooting"]},"hosp":{"summary":["Friendly hospitality worker who makes guests feel welcome.","Service crew member who works quickly and keeps areas clean."],"bullets":["Welcomed guests and handled requests","Took orders and processed payments accurately","Prepared food or drinks following standards","Kept work areas clean and stocked"],"achievements":["Received positive guest feedback","Recognized as employee of the month","Helped train new crew"],"skills":["Guest service","POS","Food safety","Reservations","Teamwork","Multitasking"]},"edu":{"summary":["Teacher who plans clear lessons and supports each learner.","Patient educator who communicates well with students and parents."],"bullets":["Prepared lesson plans and learning materials","Taught classes and checked student work","Tracked progress and informed parents","Helped organize school activities"],"achievements":["Served as class adviser or coordinator","Helped students improve their performance","Completed relevant seminars"],"skills":["Lesson planning","Classroom management","Assessment","Google Classroom","Communication","Patience"]},"log":{"summary":["Hardworking and safety-minded worker who is on time and dependable.","Experienced driver or warehouse worker who handles goods with care."],"bullets":["Loaded, unloaded and checked goods","Recorded stock and deliveries","Drove assigned routes and delivered on time","Checked tools or vehicles before use"],"achievements":["Kept a clean safety record","Recognized for punctuality","Trusted with cash or high-value items"],"skills":["Inventory","Safe driving","Forklift operation","Delivery handling","Physical stamina","Reliability"]}};
+function sugBtn(kind){ return '<div class="sug"><button type="button" class="linkbtn" data-sug="'+kind+'" aria-expanded="false">Show ready-made ideas</button><div class="sugbox" hidden></div></div>'; }
+function sugSet(){ var j = findJob(S.data.title) || findJob(S.job); return PHRASES[(j && j.cat) || S.jobCat] || PHRASES.general; }
+function sugToggle(btn){
+  var box = btn.nextElementSibling, open = box.hidden;
+  box.hidden = !open; btn.setAttribute('aria-expanded', String(open)); btn.textContent = open ? 'Hide ideas' : 'Show ready-made ideas';
+  if (open) box.innerHTML = '<p class="hint">Tap to add. Keep only what is true for you, then edit the words.</p>' + sugSet()[btn.dataset.sug].map(function(x){ return '<button type="button" class="sugchip" data-ins="'+btn.dataset.sug+'">'+esc(x)+'</button>'; }).join('');
+}
+function sugInsert(chip){
+  var kind = chip.dataset.ins, text = chip.textContent;
+  var el = kind==='bullets' ? chip.closest('.entry').querySelector('textarea[data-f="details"]') : $('#f-'+kind);
+  var v = el.value.trim(), sep = kind==='skills' ? ', ' : kind==='summary' ? ' ' : '\n';
+  if (v.toLowerCase().indexOf(text.toLowerCase()) >= 0) return;
+  var next = v ? v.replace(kind==='skills' ? /,$/ : /$^/, '') + sep + text : text;
+  if (el.maxLength > 0 && next.length > el.maxLength){ toast('That box is full.'); return; }
+  el.value = next; el.dispatchEvent(new Event('input', {bubbles:true}));
+}
 function field(id, label, ph, hint, big){
   var v = esc(S.data[id]), max = TEXT_FIELDS[id];
   return '<div class="f"><label for="f-'+id+'">'+label+'</label>'+
@@ -474,7 +493,7 @@ function entryHTML(name, i){
       return '<div class="f'+(f.full?' full':'')+'"><label for="'+id+'">'+f.label+'</label>'+
         (f.big ? '<textarea id="'+id+'" data-f="'+f.k+'" maxlength="'+max+'" placeholder="'+esc(f.ph)+'">'+v+'</textarea>'
                : '<input type="text" id="'+id+'" data-f="'+f.k+'" maxlength="'+max+'" value="'+v+'" placeholder="'+esc(f.ph)+'">')+
-        (f.hint ? '<p class="hint">'+f.hint+'</p>' : '')+'</div>';
+        (f.hint ? '<p class="hint">'+f.hint+'</p>' : '')+(name==='experience' && f.k==='details' ? sugBtn('bullets') : '')+'</div>';
     }).join('')+'</div></div>';
 }
 function listInner(name){
@@ -534,12 +553,12 @@ function viewEdit(){
         : '<fieldset><legend>Photo</legend><p class="hint">'+t.name+' is a no-photo style, a common choice for corporate and overseas applications.</p></fieldset>')+
       '<fieldset><legend>Colour</legend><div class="swatches" id="swatches"></div>'+
         '<p class="hint">Not a fan of the colour? Pick another and the resume changes right away. Too-light colours are darkened so the text stays easy to read.</p></fieldset>'+
-      '<fieldset><legend>Professional summary</legend>'+field('summary','Short introduction','Two or three sentences about you','',true)+'</fieldset>'+
-      '<fieldset><legend>Key achievements</legend>'+field('achievements','Your best results','Top performer 3 quarters in a row\nTrained 8 new hires\nReduced complaints by 20%','One achievement per line. Short lines with numbers work best.',true)+'</fieldset>'+
+      '<fieldset><legend>Professional summary</legend>'+field('summary','Short introduction','Two or three sentences about you','',true)+sugBtn('summary')+'</fieldset>'+
+      '<fieldset><legend>Key achievements</legend>'+field('achievements','Your best results','Top performer 3 quarters in a row\nTrained 8 new hires\nReduced complaints by 20%','One achievement per line. Short lines with numbers work best.',true)+sugBtn('achievements')+'</fieldset>'+
       '<fieldset><legend>Work experience</legend>'+listBlock('experience')+'</fieldset>'+
       '<fieldset><legend>Education</legend>'+listBlock('education')+'</fieldset>'+
       '<fieldset><legend>Skills and languages</legend>'+
-        field('skills','Skills','Customer support, MS Excel','Separate with commas. Mix technical and people skills.',true)+
+        field('skills','Skills','Customer support, MS Excel','Separate with commas. Mix technical and people skills.',true)+sugBtn('skills')+
         field('languages','Languages','Filipino (native), English (fluent)','Separate with commas.')+'</fieldset>'+
       '<fieldset><legend>Cover letter</legend>'+packBox()+'</fieldset>'+
       '<p class="optlead">Add more to stand out. These sections are hidden until you fill them.</p>'+
@@ -820,6 +839,8 @@ $('#app').addEventListener('click', function(e){
     var card = e.target.closest('.card');
     if (card){ S.tid = card.dataset.id; if (S.job && S.data.title === SAMPLE.title) S.data.title = S.job; S.data.color = ''; S.token = ''; S.status = 'draft'; go(2); }
   } else if (S.step===2){
+    var sg = e.target.closest('[data-sug]'); if (sg){ sugToggle(sg); return; }
+    var ins = e.target.closest('[data-ins]'); if (ins){ sugInsert(ins); return; }
     var sw = e.target.closest('[data-color]'); if (sw){ S.data.color = sw.dataset.color; refreshColor(); updatePreview(); return; }
     var add = e.target.closest('[data-add]'); if (add){ addEntry(add.dataset.add); return; }
     var act = e.target.closest('[data-act]');
@@ -1040,7 +1061,7 @@ async function boot(){
   var tok = new URLSearchParams(location.search).get('order');
   var back = false;
   if (!tok){ tok = remembered(); back = !!tok; }
-  if (!tok){ render(); if (/[?&]find=1/.test(location.search)) openFind(); return; }
+  if (!tok){ render(); if (/[?&]find=1/.test(location.search)) openFind(); else if (/[?&]upload=1/.test(location.search)){ var box = document.querySelector('.impbox'); if (box) box.scrollIntoView(); } return; }
   var ok = await openOrder(tok, back);
   if (!ok && /[?&]find=1/.test(location.search)) openFind();
 }

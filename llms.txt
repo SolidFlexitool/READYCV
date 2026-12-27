@@ -28,3 +28,17 @@
 ## Cover letter
 
 A matching cover letter costs ₱19 added to a resume, or ₱29 on its own. It is drafted from the customer's details and can be edited before payment.
+
+## Guides
+- [Online resume maker for Filipino job seekers](https://readycv-bydigitalavenue.vercel.app/resume-maker): Make a resume online in the Philippines: pick from 160 templates, type your details, preview, pay by QR from ₱49 and download a PDF. No account needed.
+- [Cover letter maker that matches your resume](https://readycv-bydigitalavenue.vercel.app/cover-letter-maker): Create a cover letter from your resume details, edit every word and download a PDF in the same design. ₱19 with a resume or ₱29 on its own.
+- [How to make a resume, step by step](https://readycv-bydigitalavenue.vercel.app/how-to-make-a-resume): A plain guide to making a resume for jobs in the Philippines: what to put in each section, with examples of weak and strong lines.
+- [Paano gumawa ng resume](https://readycv-bydigitalavenue.vercel.app/paano-gumawa-ng-resume): Simpleng gabay sa Tagalog kung paano gumawa ng resume: ano ang ilalagay, halimbawa ng summary, at mga dapat iwasan.
+- [Resume for fresh graduates](https://readycv-bydigitalavenue.vercel.app/resume-for-fresh-graduates): What fresh graduates should put on a resume, a sample one-page layout, and the free pre-employment documents for first-time jobseekers.
+- [How to write a resume with no work experience](https://readycv-bydigitalavenue.vercel.app/resume-with-no-experience): No work experience yet? Turn school, family business, volunteer and online training into honest resume lines.
+- [Resume for OJT and internship applications](https://readycv-bydigitalavenue.vercel.app/resume-for-ojt): How students can write an OJT resume: what to include, a sample objective, and a short email for sending it.
+- [ATS resume: what it is and how to make one](https://readycv-bydigitalavenue.vercel.app/ats-resume): What an applicant tracking system reads, what can confuse it, and how to set up a simple ATS-friendly resume.
+- [Resume format in the Philippines](https://readycv-bydigitalavenue.vercel.app/resume-format-philippines): The usual resume order for Philippine job applications, whether to add age and photo, and how a resume differs from a CV.
+- [Resume with photo](https://readycv-bydigitalavenue.vercel.app/resume-with-photo): When to add a photo to your resume, how to take a suitable one with a phone, and templates with a photo space.
+- [Resume summary and objective examples](https://readycv-bydigitalavenue.vercel.app/resume-summary-examples): Short, honest resume summary examples for call center, office, sales, IT, hospitality, teaching and fresh graduate applicants.
+- [Cover letter sample for fresh graduates](https://readycv-bydigitalavenue.vercel.app/cover-letter-for-fresh-graduates): An example cover letter for a first job, how to adapt it, and what to write when emailing your application.
