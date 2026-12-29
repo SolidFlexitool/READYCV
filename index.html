@@ -380,6 +380,58 @@ footer a:hover{text-decoration:underline}
   </div>
 </div></section>
 
+<section id="reviews" class="alt" hidden><div class="wrap">
+  <h2>Customer reviews</h2>
+  <p class="lead" id="rvsum">Tried Ready CV? Tell other job seekers how it went.</p>
+  <div class="rvlist" id="rvlist"></div>
+  <form class="rvform" id="rvform" novalidate>
+    <h3>Write a review</h3>
+    <label for="rvname">Your name or nickname</label><input id="rvname" maxlength="40" autocomplete="name" required>
+    <fieldset class="rvstars"><legend>Your rating</legend><label><input type="radio" name="rvr" value="1"> 1★</label><label><input type="radio" name="rvr" value="2"> 2★</label><label><input type="radio" name="rvr" value="3"> 3★</label><label><input type="radio" name="rvr" value="4"> 4★</label><label><input type="radio" name="rvr" value="5"> 5★</label></fieldset>
+    <label for="rvbody">Your review</label><textarea id="rvbody" maxlength="400" rows="4" required></textarea>
+    <input id="rvweb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <p class="rvnote">Your name and review are public and appear right away. Please do not include links or contact details. We may hide spam or abusive posts.</p>
+    <button class="btn" type="submit" id="rvsend">Post review</button>
+    <p id="rvmsg" role="status"></p>
+  </form>
+</div></section>
+<style>.rvlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-bottom:28px}.rvcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}.rvcard .s{color:#b7791f;letter-spacing:2px}.rvcard p{margin:8px 0;overflow-wrap:anywhere}.rvcard small{color:var(--muted)}.rvform{position:relative;max-width:520px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}.rvform label{display:block;font-weight:700;font-size:14px;margin-top:12px}.rvform input:not([type=radio]),.rvform textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-top:4px}.rvstars{border:0;padding:0;margin:12px 0 0}.rvstars legend{font-weight:700;font-size:14px}.rvstars label{display:inline-block;margin:6px 14px 0 0;font-weight:500}.rvnote{font-size:13px;color:var(--muted);margin:12px 0}</style>
+<script>
+(function(){
+  var API = 'https://wiunirobnpxirakqflro.supabase.co/functions/v1/reviews';
+  var $ = function(id){ return document.getElementById(id); };
+  var total = 0, sum = 0;
+  function el(tag, cls, text){ var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
+  function card(r){
+    var c = el('div','rvcard');
+    var s = el('div','s','★★★★★'.slice(0, r.rating) + '☆☆☆☆☆'.slice(0, 5 - r.rating)); s.setAttribute('aria-label', r.rating + ' out of 5 stars'); s.setAttribute('role','img');
+    c.appendChild(s); c.appendChild(el('p','',r.body));
+    c.appendChild(el('small','', r.name + (r.verified ? ' · Verified customer' : '') + ' · ' + new Date(r.created_at).toLocaleDateString('en-PH', {month:'short', day:'numeric', year:'numeric'})));
+    return c;
+  }
+  function summary(){ if (total) $('rvsum').textContent = (sum / total).toFixed(1) + ' out of 5 from ' + total + ' review' + (total > 1 ? 's' : ''); }
+  // The section shows only when the reviews service answers, so visitors never see a broken form.
+  fetch(API).then(function(r){ if (!r.ok) throw 0; return r.json(); }).then(function(d){
+    total = d.count; sum = d.average * d.count; summary();
+    d.reviews.forEach(function(r){ $('rvlist').appendChild(card(r)); });
+    $('reviews').hidden = false;
+    if (location.hash === '#reviews') $('reviews').scrollIntoView();
+  }).catch(function(){});
+  $('rvform').addEventListener('submit', function(e){
+    e.preventDefault();
+    var star = document.querySelector('input[name="rvr"]:checked'), msg = $('rvmsg'), btn = $('rvsend'), order = '';
+    if (!star){ msg.textContent = 'Please choose 1 to 5 stars.'; return; }
+    try { order = localStorage.getItem('readycv_order') || ''; } catch (_) {}
+    btn.disabled = true; msg.textContent = 'Posting…';
+    fetch(API, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({name:$('rvname').value, rating:+star.value, body:$('rvbody').value, website:$('rvweb').value, order:order})})
+      .then(function(r){ return r.json().then(function(d){ if (!r.ok) throw new Error(d.error); return d; }); })
+      .then(function(d){ $('rvlist').insertBefore(card(d.review), $('rvlist').firstChild); total++; sum += d.review.rating; summary(); $('rvform').reset(); msg.textContent = 'Thank you! Your review is now on the page.'; })
+      .catch(function(err){ msg.textContent = (err && err.message) || 'Could not post. Please try again.'; })
+      .then(function(){ btn.disabled = false; });
+  });
+})();
+</script>
+
 <section id="contact"><div class="wrap">
   <h2>Talk to us</h2>
   <p class="lead">Questions about a template, your payment or your PDF? Send us a message.</p>
